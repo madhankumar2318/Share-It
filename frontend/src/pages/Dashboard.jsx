@@ -1363,12 +1363,12 @@ const Dashboard = () => {
                             </div>
                           </div>
 
-                          <div className="flex items-center gap-2 w-full sm:w-auto">
+                          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto">
                             <button
                               type="button"
                               onClick={() => handleQuick1DayExtension(req)}
                               disabled={extendingRequestId === req.id}
-                              className="flex-1 sm:flex-initial px-3.5 py-2 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white rounded-xl text-xs font-bold shadow-xs transition hover:scale-102 flex items-center justify-center gap-1.5 whitespace-nowrap"
+                              className="w-full sm:w-auto px-3.5 py-2 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white rounded-xl text-xs font-bold shadow-xs transition hover:scale-102 flex items-center justify-center gap-1.5 whitespace-nowrap"
                               title="Request 1 extra day automatically"
                             >
                               <RefreshCw className={`w-3.5 h-3.5 ${extendingRequestId === req.id ? 'animate-spin' : ''}`} />
@@ -1377,7 +1377,7 @@ const Dashboard = () => {
                             <button
                               type="button"
                               onClick={() => setSelectedExtendRequest(req)}
-                              className="px-3 py-2 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-gray-700 dark:text-gray-300 rounded-xl text-xs font-bold border border-gray-200 dark:border-slate-700 transition whitespace-nowrap"
+                              className="w-full sm:w-auto px-3 py-2 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-gray-700 dark:text-gray-300 rounded-xl text-xs font-bold border border-gray-200 dark:border-slate-700 transition whitespace-nowrap text-center"
                               title="Select custom return dates"
                             >
                               Custom...
@@ -1574,21 +1574,6 @@ const Dashboard = () => {
                             >
                               <QrCode className="w-4 h-4" />
                               <span>Show QR</span>
-                            </button>
-                          )}
-                          {req.returnDropoffStatus === 'DROPPED_OFF' ? (
-                            <span className="text-xs font-bold text-purple-700 dark:text-purple-300 px-3 py-1.5 bg-purple-100 dark:bg-purple-950 rounded-xl border border-purple-200">
-                              🚪 Left at {req.returnDropoffLocation}
-                            </span>
-                          ) : (
-                            <button
-                              type="button"
-                              onClick={() => setDropoffModalData({ isOpen: true, request: req, mode: 'return' })}
-                              className="w-full sm:w-auto px-3.5 py-2 bg-purple-100 hover:bg-purple-200 dark:bg-purple-950 dark:hover:bg-purple-900 text-purple-900 dark:text-purple-200 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 border border-purple-300 dark:border-purple-700 shadow-2xs whitespace-nowrap"
-                              title="Leave item with gate security or at doorstep for return"
-                            >
-                              <Building2 className="w-4 h-4" />
-                              <span>Return via Drop-off</span>
                             </button>
                           )}
                         </div>
