@@ -73,7 +73,7 @@ function App() {
           <LocationProvider>
             <ToastProvider>
             <Router>
-              <div className="min-h-screen flex flex-col bg-slate-100 dark:bg-slate-950 text-slate-800 dark:text-slate-100 transition-colors duration-200">
+              <div className="min-h-screen flex flex-col bg-stone-100 dark:bg-slate-950 text-slate-800 dark:text-slate-100 transition-colors duration-200">
                 <Navbar />
                 <main className="flex-1 pb-16 md:pb-0">
                   <Suspense fallback={<PageFallback />}>
