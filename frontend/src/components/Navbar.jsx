@@ -113,17 +113,7 @@ const Navbar = () => {
           <span>{t('yourProfile')}</span>
         </Link>
 
-        {/* 2. App Language & Region */}
-        <Link
-          to="/settings?tab=language"
-          onClick={onClose}
-          className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-gray-800 dark:text-gray-200 hover:bg-emerald-50 dark:hover:bg-slate-800 hover:text-emerald-700 dark:hover:text-emerald-300 transition"
-        >
-          <Globe2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 flex-shrink-0" />
-          <span>{t('appLanguageOption')}</span>
-        </Link>
-
-        {/* 3. Security & Account */}
+        {/* 2. Security & Account */}
         <Link
           to="/settings?tab=security"
           onClick={onClose}
