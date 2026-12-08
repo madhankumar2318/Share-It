@@ -257,6 +257,7 @@ const Home = () => {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8">
       {/* Hero Banner */}
       <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-emerald-700 via-teal-700 to-emerald-800 dark:from-emerald-600 dark:via-teal-600 dark:to-emerald-700 text-white p-6 sm:p-12 shadow-lg">
+        <div className="pointer-events-none absolute -right-16 -top-16 w-72 h-72 rounded-full bg-white/10 blur-3xl" />
         <div className="relative z-10 max-w-2xl space-y-3 sm:space-y-4">
           <div className="inline-flex items-center gap-2 bg-emerald-500/30 px-3.5 py-1.5 rounded-full text-xs font-medium backdrop-blur-sm">
             <Sparkles className="w-3.5 h-3.5" />
@@ -287,7 +288,7 @@ const Home = () => {
                   setIsSearchFocused(true);
                 }}
                 placeholder={t('searchPlaceholder')}
-                className="w-full pl-11 pr-24 py-3 rounded-2xl border border-gray-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition text-sm text-gray-800 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500"
+                className="w-full pl-11 pr-24 py-3 rounded-2xl border border-stone-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 outline-none transition text-sm text-gray-800 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500"
               />
               <div className="absolute right-2.5 top-2.5 flex items-center gap-1.5">
                 {search && (
@@ -321,7 +322,7 @@ const Home = () => {
             </div>
             <button
               type="submit"
-              className="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-2xl shadow-xs transition text-sm flex items-center justify-center gap-2"
+              className="px-6 py-3 bg-emerald-700 hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-700 text-white font-semibold rounded-2xl shadow-sm transition text-sm flex items-center justify-center gap-2"
             >
               <Search className="w-4 h-4 sm:hidden" />
               <span>{t('search')}</span>
@@ -452,8 +453,8 @@ const Home = () => {
               onClick={() => setSelectedCategory(cat)}
               className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition flex-shrink-0 ${
                 selectedCategory === cat
-                  ? 'bg-emerald-600 text-white shadow-xs'
-                  : 'bg-white dark:bg-slate-900 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-800 border border-gray-200 dark:border-slate-800'
+                  ? 'bg-emerald-700 dark:bg-emerald-600 text-white shadow-sm'
+                  : 'bg-white dark:bg-slate-900 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-800 border border-stone-200 dark:border-slate-800'
               }`}
             >
               {getCategoryLabel(cat)}
@@ -522,8 +523,8 @@ const Home = () => {
                 onClick={() => handleRadiusClick(r.value)}
                 className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition active:scale-95 ${
                   isSelected
-                    ? 'bg-emerald-600 text-white shadow-xs'
-                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                    ? 'bg-emerald-700 dark:bg-emerald-600 text-white shadow-sm'
+                    : 'bg-stone-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-stone-200 dark:hover:bg-slate-700'
                 }`}
               >
                 {r.value === null ? t('allDistances') : r.label}
