@@ -61,11 +61,17 @@ const FavoriteButton = ({
     }
   };
 
-  const sizeClasses = {
-    sm: 'w-7 h-7 p-1.5',
-    md: 'w-9 h-9 p-2',
-    lg: 'w-11 h-11 p-2.5',
-  };
+  const sizeClasses = showLabel
+    ? {
+        sm: 'px-2.5 py-1 text-xs',
+        md: 'px-3.5 py-1.5 text-xs',
+        lg: 'px-4 py-2 text-sm',
+      }
+    : {
+        sm: 'w-7 h-7 p-1.5',
+        md: 'w-9 h-9 p-2',
+        lg: 'w-11 h-11 p-2.5',
+      };
 
   const iconSizes = {
     sm: 'w-4 h-4',
