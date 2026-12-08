@@ -1439,16 +1439,6 @@ const Dashboard = () => {
                               </p>
                             </div>
                           </div>
-                          {req.extensionStatus !== 'PENDING' && (
-                            <button
-                              type="button"
-                              onClick={() => setSelectedExtendRequest(req)}
-                              className="px-3.5 py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-xl font-bold text-xs transition shadow-2xs whitespace-nowrap self-end sm:self-auto flex items-center gap-1.5"
-                            >
-                              <RefreshCw className="w-3.5 h-3.5" />
-                              Request Extension
-                            </button>
-                          )}
                         </div>
                       );
                     })()}
@@ -1624,18 +1614,6 @@ const Dashboard = () => {
                       <MessageSquare className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                       Chat
                     </button>
-
-                    {/* 1-Click Request Extension button for active accepted requests */}
-                    {req.status === 'ACCEPTED' && !req.returnedAt && req.extensionStatus !== 'PENDING' && (
-                      <button
-                        onClick={() => setSelectedExtendRequest(req)}
-                        className="inline-flex items-center gap-1.5 px-3 py-2 bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 rounded-xl text-xs font-semibold transition border border-emerald-200 dark:border-emerald-800"
-                        title="Request to extend your return date"
-                      >
-                        <RefreshCw className="w-3.5 h-3.5" />
-                        Extend Return
-                      </button>
-                    )}
 
                     {req.status === 'PENDING' && (
                       <button
