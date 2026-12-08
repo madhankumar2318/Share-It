@@ -271,11 +271,11 @@ const DigitalHandoverSlipModal = ({ isOpen, onClose, request }) => {
       `}</style>
 
       <div
-        className="bg-white dark:bg-slate-900 w-full max-w-2xl rounded-3xl shadow-2xl border border-gray-200 dark:border-slate-800 overflow-hidden transform transition-all my-6 print:my-0 print:border-none print:shadow-none"
+        className="bg-white dark:bg-slate-900 w-full max-w-2xl rounded-3xl shadow-2xl border border-gray-200 dark:border-slate-800 overflow-hidden transform transition-all flex flex-col max-h-[90vh] print:max-h-none print:my-0 print:border-none print:shadow-none"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Top Bar */}
-        <div className="no-print px-6 py-4 bg-slate-50 dark:bg-slate-800/80 border-b border-gray-200 dark:border-slate-800 flex items-center justify-between">
+        <div className="no-print flex-shrink-0 px-4 sm:px-6 py-3.5 sm:py-4 bg-slate-50 dark:bg-slate-800/80 border-b border-gray-200 dark:border-slate-800 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-black shadow-xs">
               <FileCheck2 className="w-4 h-4" />
@@ -300,7 +300,7 @@ const DigitalHandoverSlipModal = ({ isOpen, onClose, request }) => {
         </div>
 
         {/* Paper Document Container (Target for jsPDF / Print) */}
-        <div className="max-h-[75vh] overflow-y-auto p-4 sm:p-6 print:max-h-none print:overflow-visible">
+        <div className="flex-1 overflow-y-auto p-3 sm:p-6 print:max-h-none print:overflow-visible">
           <div
             id="shareit-printable-slip"
             ref={printRef}
@@ -719,7 +719,7 @@ const DigitalHandoverSlipModal = ({ isOpen, onClose, request }) => {
             Close
           </button>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-end">
             <button
               type="button"
               onClick={handlePrint}
@@ -733,7 +733,7 @@ const DigitalHandoverSlipModal = ({ isOpen, onClose, request }) => {
               type="button"
               onClick={handleDownloadPdf}
               disabled={isGeneratingPdf}
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 active:scale-95 disabled:opacity-50 text-white rounded-xl text-xs font-black shadow-md shadow-emerald-600/20 transition"
+              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 active:scale-95 disabled:opacity-50 text-white rounded-xl text-xs font-black shadow-md shadow-emerald-600/20 transition"
             >
               {isGeneratingPdf ? (
                 <>
