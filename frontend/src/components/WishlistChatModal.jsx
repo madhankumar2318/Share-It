@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import api from '../services/api';
 import { useAuth } from '../context/AuthContext';
-import { Send, X, MessageSquare, ShieldCheck, UserCheck } from 'lucide-react';
+import { Send, X, MessageSquare, ShieldCheck } from 'lucide-react';
 import { useToast } from '../context/ToastContext';
 
 const WishlistChatModal = ({

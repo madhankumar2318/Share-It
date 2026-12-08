@@ -25,12 +25,6 @@ const DigitalHandoverSlipModal = ({ isOpen, onClose, request }) => {
   const toast = useToast();
   const [isGeneratingPdf, setIsGeneratingPdf] = useState(false);
 
-  if (!isOpen || !request) return null;
-
-  const isReturned = request.status === 'RETURNED';
-  const isBorrowed = request.status === 'BORROWED' || !!request.handoverAt;
-  const txnId = `SI-TXN-${String(request.id).padStart(6, '0')}`;
-
   // Pre-load images as Base64 Data URLs so html2canvas renders them reliably without CORS failure
   const [itemImageBase64, setItemImageBase64] = useState(null);
   const [pickupPhotoBase64, setPickupPhotoBase64] = useState(null);
@@ -103,6 +97,12 @@ const DigitalHandoverSlipModal = ({ isOpen, onClose, request }) => {
       isMounted = false;
     };
   }, [isOpen, request]);
+
+  if (!isOpen || !request) return null;
+
+  const isReturned = request.status === 'RETURNED';
+  const isBorrowed = request.status === 'BORROWED' || !!request.handoverAt;
+  const txnId = `SI-TXN-${String(request.id).padStart(6, '0')}`;
 
   const formatDateTime = (dateStr) => {
     if (!dateStr) return 'N/A';

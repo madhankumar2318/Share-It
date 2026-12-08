@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import axios from 'axios';
 import api from '../services/api';
 import {
   Package,
@@ -20,7 +19,6 @@ import {
   KeyRound,
   ShieldCheck,
   AlertTriangle,
-  Send,
   Camera,
   RefreshCw,
   QrCode,
@@ -45,7 +43,7 @@ import ContactlessDropoffModal from '../components/ContactlessDropoffModal';
 import ContactlessCollectModal from '../components/ContactlessCollectModal';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
-import { getDefaultItemImage, resolveItemImageUrl, handleImageError } from '../utils/imageUtils';
+import { resolveItemImageUrl, handleImageError } from '../utils/imageUtils';
 import TrustBadge from '../components/TrustBadge';
 import { DashboardRowSkeleton } from '../components/SkeletonCard';
 import { compressImage } from '../utils/imageCompressor';
