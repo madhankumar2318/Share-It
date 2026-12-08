@@ -719,16 +719,7 @@ const DigitalHandoverSlipModal = ({ isOpen, onClose, request }) => {
             Close
           </button>
 
-          <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-end">
-            <button
-              type="button"
-              onClick={handlePrint}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-white dark:bg-slate-800 hover:bg-gray-100 dark:hover:bg-slate-700 text-gray-700 dark:text-gray-200 rounded-xl text-xs font-bold border border-gray-200 dark:border-slate-700 transition shadow-2xs"
-            >
-              <Printer className="w-4 h-4 text-gray-500" />
-              Print Slip
-            </button>
-
+          <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
             <button
               type="button"
               onClick={handleDownloadPdf}
