@@ -131,7 +131,7 @@ const ConditionProofModal = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs animate-fadeIn"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950 animate-fadeIn"
       onClick={onClose}
     >
       <div
@@ -265,13 +265,13 @@ const ConditionProofModal = ({
           {/* 1. Pickup Condition (Before) */}
           <div className="space-y-3 p-4 rounded-2xl bg-emerald-50/40 dark:bg-emerald-950/20 border border-emerald-200/70 dark:border-emerald-800/60 flex flex-col justify-between">
             <div className="space-y-3">
-              <div className="flex items-center justify-between">
-                <span className="px-2.5 py-1 bg-emerald-600 text-white rounded-lg text-[10px] font-black uppercase tracking-wider">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="px-2.5 py-1 bg-emerald-600 text-white rounded-lg text-[10px] font-black uppercase tracking-wider whitespace-nowrap">
                   1. Pickup Snapshot (Before)
                 </span>
                 {handoverAt && (
-                  <span className="text-[11px] text-gray-500 dark:text-gray-400 flex items-center gap-1">
-                    <Clock className="w-3 h-3 text-emerald-600" />
+                  <span className="text-[11px] text-gray-500 dark:text-gray-400 flex items-center gap-1 whitespace-nowrap">
+                    <Clock className="w-3 h-3 text-emerald-600 flex-shrink-0" />
                     {formatDate(handoverAt)}
                   </span>
                 )}
@@ -395,13 +395,13 @@ const ConditionProofModal = ({
           {/* 2. Return Condition (After) */}
           <div className="space-y-3 p-4 rounded-2xl bg-blue-50/40 dark:bg-blue-950/20 border border-blue-200/70 dark:border-blue-800/60 flex flex-col justify-between">
             <div className="space-y-3">
-              <div className="flex items-center justify-between">
-                <span className="px-2.5 py-1 bg-blue-600 text-white rounded-lg text-[10px] font-black uppercase tracking-wider">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="px-2.5 py-1 bg-blue-600 text-white rounded-lg text-[10px] font-black uppercase tracking-wider whitespace-nowrap">
                   2. Return Snapshot (After)
                 </span>
                 {returnedAt ? (
-                  <span className="text-[11px] text-gray-500 dark:text-gray-400 flex items-center gap-1">
-                    <Clock className="w-3 h-3 text-blue-600" />
+                  <span className="text-[11px] text-gray-500 dark:text-gray-400 flex items-center gap-1 whitespace-nowrap">
+                    <Clock className="w-3 h-3 text-blue-600 flex-shrink-0" />
                     {formatDate(returnedAt)}
                   </span>
                 ) : (
