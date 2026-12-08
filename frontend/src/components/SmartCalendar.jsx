@@ -114,23 +114,29 @@ const SmartCalendar = ({
     if (day.empty || day.isPast || day.booked) return;
     setConflictNotice('');
 
-    if (startDate && endDate && day.dateStr === endDate && day.dateStr !== startDate) {
-      // Undo just the endDate while keeping startDate intact
-      onSelectRange({ startDate, endDate: '' });
+    // 1. Both startDate & endDate are selected
+    if (startDate && endDate) {
+      if (day.dateStr === endDate) {
+        // Undo only endDate, keep startDate
+        onSelectRange({ startDate, endDate: '' });
+      } else if (day.dateStr === startDate) {
+        // Undo startDate -> clear selection cleanly
+        onSelectRange({ startDate: '', endDate: '' });
+      } else {
+        // Start a fresh selection from clicked date
+        onSelectRange({ startDate: day.dateStr, endDate: '' });
+      }
       return;
     }
 
-    if (!startDate || (startDate && endDate)) {
-      // Step 1: Start fresh selection
-      onSelectRange({ startDate: day.dateStr, endDate: '' });
-    } else if (startDate && !endDate) {
-      // Step 2: Selecting end date
-      if (day.dateStr < startDate) {
-        // Clicked date is earlier than start: restart with this as new start
+    // 2. Only startDate is selected
+    if (startDate && !endDate) {
+      if (day.dateStr === startDate) {
+        // Clicking startDate again unselects it cleanly
+        onSelectRange({ startDate: '', endDate: '' });
+      } else if (day.dateStr < startDate) {
+        // Clicked earlier date -> move startDate there
         onSelectRange({ startDate: day.dateStr, endDate: '' });
-      } else if (day.dateStr === startDate) {
-        // Single-day borrow
-        onSelectRange({ startDate: day.dateStr, endDate: day.dateStr });
       } else {
         // Check for any booked dates between startDate and clicked date
         const conflict = rangeHasConflict(startDate, day.dateStr);
@@ -142,7 +148,11 @@ const SmartCalendar = ({
         }
         onSelectRange({ startDate, endDate: day.dateStr });
       }
+      return;
     }
+
+    // 3. Nothing selected yet -> set startDate
+    onSelectRange({ startDate: day.dateStr, endDate: '' });
   };
 
   const handleClearSelection = () => {
