@@ -114,6 +114,12 @@ const SmartCalendar = ({
     if (day.empty || day.isPast || day.booked) return;
     setConflictNotice('');
 
+    if (startDate && endDate && day.dateStr === endDate && day.dateStr !== startDate) {
+      // Undo just the endDate while keeping startDate intact
+      onSelectRange({ startDate, endDate: '' });
+      return;
+    }
+
     if (!startDate || (startDate && endDate)) {
       // Step 1: Start fresh selection
       onSelectRange({ startDate: day.dateStr, endDate: '' });
