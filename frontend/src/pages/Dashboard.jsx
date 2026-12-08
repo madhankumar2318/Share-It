@@ -37,7 +37,7 @@ import ConditionProofModal from '../components/ConditionProofModal';
 import ExtendReturnModal from '../components/ExtendReturnModal';
 import HandoverQrModal from '../components/HandoverQrModal';
 import QrScannerModal from '../components/QrScannerModal';
-import DigitalHandoverSlipModal from '../components/DigitalHandoverSlipModal';
+const DigitalHandoverSlipModal = React.lazy(() => import('../components/DigitalHandoverSlipModal'));
 import QuickReborrowModal from '../components/QuickReborrowModal';
 import ContactlessDropoffModal from '../components/ContactlessDropoffModal';
 import ContactlessCollectModal from '../components/ContactlessCollectModal';
@@ -1861,12 +1861,16 @@ const Dashboard = () => {
         onScanSuccess={handleScannerSuccess}
       />
 
-      {/* Digital Handover & Return Slip Modal (Print / PDF) */}
-      <DigitalHandoverSlipModal
-        isOpen={slipModalData.isOpen}
-        onClose={() => setSlipModalData({ isOpen: false, request: null })}
-        request={slipModalData.request}
-      />
+      {/* Digital Handover & Return Slip Modal (Lazy-loaded Print / PDF) */}
+      {slipModalData.isOpen && (
+        <React.Suspense fallback={null}>
+          <DigitalHandoverSlipModal
+            isOpen={slipModalData.isOpen}
+            onClose={() => setSlipModalData({ isOpen: false, request: null })}
+            request={slipModalData.request}
+          />
+        </React.Suspense>
+      )}
 
       {/* Contactless Drop-off Modal (Porch / Gate Security) */}
       <ContactlessDropoffModal
