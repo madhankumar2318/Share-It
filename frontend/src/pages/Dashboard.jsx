@@ -1155,15 +1155,6 @@ const Dashboard = () => {
                         );
                       })()}
 
-                      {req.status === 'ACCEPTED' && (
-                        <button
-                          onClick={() => handleUpdateStatus(req.id, 'RETURNED')}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-semibold transition"
-                        >
-                          <RotateCcw className="w-4 h-4" />
-                          Confirm Item Returned
-                        </button>
-                      )}
                     </div>
                   </div>
                 ))}

@@ -260,16 +260,7 @@ public class BorrowRequestService {
                 request.setStatus(RequestStatus.CANCELLED);
             }
             case RETURNED -> {
-                // Either owner or borrower can mark returned, freeing the item back to AVAILABLE
-                if (!isOwner && !isBorrower) {
-                    throw new AccessDeniedException("Only the owner or borrower can mark as returned");
-                }
-                if (request.getReturnedAt() == null) {
-                    request.setReturnedAt(java.time.LocalDateTime.now());
-                }
-                item.setStatus(ItemStatus.AVAILABLE);
-                itemRepository.save(item);
-                request.setStatus(RequestStatus.RETURNED);
+                throw new IllegalArgumentException("Please verify the Pickup PIN and Return PIN / QR code to confirm item return.");
             }
             default -> throw new IllegalArgumentException("Unsupported status update: " + newStatus);
         }
@@ -456,6 +447,10 @@ public class BorrowRequestService {
 
         if (request.getStatus() != RequestStatus.ACCEPTED) {
             throw new IllegalArgumentException("Item is not in active accepted status");
+        }
+
+        if (request.getHandoverAt() == null) {
+            throw new IllegalArgumentException("Pickup handover PIN must be verified before confirming return.");
         }
 
         // 1. Check if return security lockout is active
