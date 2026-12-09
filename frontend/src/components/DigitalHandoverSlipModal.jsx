@@ -238,7 +238,7 @@ const DigitalHandoverSlipModal = ({ isOpen, onClose, request }) => {
     'Neighborhood Pickup Point (Coordinated between Lender & Borrower)';
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-950 overflow-y-auto animate-fade-in print:p-0 print:bg-white print:static">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-5 bg-slate-950 overflow-y-auto animate-fade-in print:p-0 print:bg-white print:static">
       <style>{`
         @media print {
           @page {
