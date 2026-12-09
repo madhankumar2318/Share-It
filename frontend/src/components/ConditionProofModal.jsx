@@ -131,10 +131,10 @@ const ConditionProofModal = ({
 
   return (
     <div
-      className="fixed inset-0 z-[100] bg-stone-100 dark:bg-slate-950 overflow-y-auto animate-fadeIn p-3 sm:p-6 md:p-8"
+      className="fixed inset-0 z-[100] bg-white dark:bg-slate-900 overflow-y-auto animate-fadeIn"
     >
       <div
-        className="bg-white dark:bg-slate-900 w-full max-w-5xl mx-auto rounded-3xl p-5 sm:p-8 shadow-sm border border-gray-200 dark:border-slate-800 space-y-6 animate-scaleUp"
+        className="w-full max-w-5xl mx-auto px-4 sm:px-8 py-6 sm:py-8 space-y-6"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
