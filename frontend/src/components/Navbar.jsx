@@ -158,7 +158,7 @@ const Navbar = () => {
 
   return (
     <>
-      <nav className="bg-white dark:bg-slate-900 border-b border-gray-200 dark:border-slate-800 sticky top-0 z-40 shadow-xs transition-colors duration-200">
+      <nav className="bg-white dark:bg-slate-950 border-b border-gray-200 dark:border-slate-800 sticky top-0 z-40 shadow-xs transition-colors duration-200">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
           <div className="flex justify-between h-16 items-center gap-2 sm:gap-4">
             {/* Logo & Location Pill - Left Side */}
@@ -397,7 +397,7 @@ const Navbar = () => {
       {!isAuthPage && (
         <nav
           aria-label="Mobile Navigation Bar"
-          className="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-gray-200 dark:border-slate-800 px-2 py-1 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] dark:shadow-[0_-4px_20px_rgba(0,0,0,0.3)]"
+          className="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md border-t border-gray-200 dark:border-slate-800 px-2 py-1 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] dark:shadow-[0_-4px_20px_rgba(0,0,0,0.3)]"
         >
           <div className={`grid ${isAuthenticated ? 'grid-cols-4' : 'grid-cols-3'} items-center h-14 max-w-md mx-auto`}>
             {/* 1. Browse */}
