@@ -131,14 +131,15 @@ const ConditionProofModal = ({
 
   return (
     <div
-      className="fixed inset-0 z-[100] bg-white dark:bg-slate-900 overflow-y-auto animate-fadeIn"
+      className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-4 bg-black/50 backdrop-blur-sm animate-fadeIn"
+      onClick={onClose}
     >
       <div
-        className="w-full max-w-5xl mx-auto px-4 sm:px-8 py-6 sm:py-8 space-y-6"
+        className="bg-white dark:bg-slate-900 w-full max-w-3xl rounded-3xl shadow-2xl border border-gray-200 dark:border-slate-800 flex flex-col max-h-[90vh] overflow-hidden animate-scaleUp"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header */}
-        <div className="flex items-start justify-between border-b border-gray-100 dark:border-slate-800 pb-4">
+        {/* Fixed Header */}
+        <div className="flex-shrink-0 flex items-start justify-between border-b border-gray-100 dark:border-slate-800 px-5 sm:px-7 py-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
               <div className="p-2 bg-emerald-100 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 rounded-xl">
@@ -161,6 +162,9 @@ const ConditionProofModal = ({
             <X className="w-5 h-5" />
           </button>
         </div>
+
+        {/* Scrollable Body */}
+        <div className="flex-1 overflow-y-auto px-5 sm:px-7 py-5 space-y-5">
 
         {/* Transaction Summary Pill */}
         <div className="p-3 bg-slate-50 dark:bg-slate-800/40 rounded-2xl border border-gray-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-gray-600 dark:text-gray-400">
@@ -546,8 +550,10 @@ const ConditionProofModal = ({
           </span>
         </div>
 
-        {/* Footer */}
-        <div className="flex items-center justify-end gap-3 pt-2">
+        </div>
+
+        {/* Fixed Footer */}
+        <div className="flex-shrink-0 flex items-center justify-end gap-3 px-5 sm:px-7 py-4 border-t border-gray-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/80">
           <button
             type="button"
             onClick={onClose}
