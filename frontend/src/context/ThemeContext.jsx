@@ -11,10 +11,13 @@ export const ThemeProvider = ({ children }) => {
 
   useEffect(() => {
     const root = document.documentElement;
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (theme === 'dark') {
       root.classList.add('dark');
+      if (metaTheme) metaTheme.setAttribute('content', '#0f172a');
     } else {
       root.classList.remove('dark');
+      if (metaTheme) metaTheme.setAttribute('content', '#f5f5f4');
     }
     localStorage.setItem('theme', theme);
   }, [theme]);

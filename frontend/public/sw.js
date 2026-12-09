@@ -1,5 +1,5 @@
 // Share-It Service Worker (PWA Offline & Instant Mobile Load)
-const CACHE_NAME = 'shareit-cache-v4';
+const CACHE_NAME = 'shareit-cache-v5';
 
 const CORE_ASSETS = [
   '/',
@@ -61,10 +61,18 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 2. Same-origin API requests (if any relative): Network-first
-  if (url.pathname.startsWith('/api/')) {
+  // 2. Same-origin API & manifest requests: Network-first
+  if (url.pathname.startsWith('/api/') || url.pathname === '/manifest.json') {
     event.respondWith(
-      fetch(request).catch(() => caches.match(request))
+      fetch(request)
+        .then((networkResponse) => {
+          if (networkResponse && networkResponse.status === 200) {
+            const clone = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+          }
+          return networkResponse;
+        })
+        .catch(() => caches.match(request))
     );
     return;
   }

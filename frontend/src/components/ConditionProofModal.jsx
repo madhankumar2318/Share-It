@@ -213,11 +213,11 @@ const ConditionProofModal = ({
                 <DollarSign className="w-5 h-5" />
               </div>
               <div>
-                <div className="flex items-center gap-2">
-                  <h4 className="font-bold text-sm">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h4 className="font-bold text-sm whitespace-nowrap">
                     Security Deposit: ₹{securityDeposit}
                   </h4>
-                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                  <span className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full whitespace-nowrap ${
                     isRefundSettled
                       ? 'bg-emerald-200 dark:bg-emerald-900 text-emerald-800 dark:text-emerald-300'
                       : isReturned
