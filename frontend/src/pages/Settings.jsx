@@ -65,16 +65,27 @@ const Settings = () => {
   const [deactivateReason, setDeactivateReason] = useState('');
   const [deactivatingAccount, setDeactivatingAccount] = useState(false);
 
-  const [formData, setFormData] = useState({
-    fullName: '',
-    email: '',
-    phone: '',
-    neighborhood: '',
-    bio: '',
-    avatarUrl: '',
-  });
+  const stripIndiaPrefix = (rawPhone) => {
+    if (!rawPhone) return '';
+    let digits = String(rawPhone).replace(/\D/g, '');
+    if (digits.length === 12 && digits.startsWith('91')) {
+      digits = digits.slice(2);
+    } else if (digits.length === 11 && digits.startsWith('0')) {
+      digits = digits.slice(1);
+    }
+    return digits.slice(0, 10);
+  };
 
-  // Fetch current user profile details & trust score
+  const [formData, setFormData] = useState(() => ({
+    fullName: user?.fullName || '',
+    email: user?.email || '',
+    phone: stripIndiaPrefix(user?.phone),
+    neighborhood: user?.neighborhood || '',
+    bio: user?.bio || '',
+    avatarUrl: user?.avatarUrl || '',
+  }));
+
+  // Fetch latest profile details & trust score silently in background
   useEffect(() => {
     const fetchProfile = async () => {
       try {
@@ -83,7 +94,7 @@ const Settings = () => {
           setFormData({
             fullName: res.data.fullName || '',
             email: res.data.email || '',
-            phone: res.data.phone || '',
+            phone: stripIndiaPrefix(res.data.phone),
             neighborhood: res.data.neighborhood || '',
             bio: res.data.bio || '',
             avatarUrl: res.data.avatarUrl || '',
@@ -99,7 +110,7 @@ const Settings = () => {
           setFormData({
             fullName: user.fullName || '',
             email: user.email || '',
-            phone: user.phone || '',
+            phone: stripIndiaPrefix(user.phone),
             neighborhood: user.neighborhood || '',
             bio: user.bio || '',
             avatarUrl: user.avatarUrl || '',
@@ -113,6 +124,11 @@ const Settings = () => {
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
+    if (name === 'phone') {
+      const digitsOnly = value.replace(/\D/g, '').slice(0, 10);
+      setFormData((prev) => ({ ...prev, phone: digitsOnly }));
+      return;
+    }
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
@@ -170,12 +186,19 @@ const Settings = () => {
       return;
     }
 
+    if (formData.phone && formData.phone.length !== 10) {
+      toast.error('Please enter a valid 10-digit Indian mobile number.');
+      return;
+    }
+
+    const formattedPhone = formData.phone ? `+91 ${formData.phone}` : '';
+
     setSaving(true);
     try {
       const res = await api.put('/users/profile', {
         fullName: formData.fullName.trim(),
         email: formData.email.trim(),
-        phone: formData.phone.trim(),
+        phone: formattedPhone,
         neighborhood: formData.neighborhood.trim(),
         bio: formData.bio.trim(),
         avatarUrl: formData.avatarUrl,
@@ -420,15 +443,20 @@ const Settings = () => {
                   Verified Contact
                 </span>
               </div>
-              <div className="relative">
-                <Phone className="w-4 h-4 text-gray-400 absolute left-3.5 top-3" />
+              <div className="flex items-center rounded-2xl border border-gray-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50 focus-within:ring-2 focus-within:ring-emerald-500 focus-within:border-emerald-500 transition overflow-hidden">
+                <div className="flex items-center gap-1.5 pl-3.5 pr-3 py-2.5 bg-slate-100 dark:bg-slate-900 border-r border-gray-200 dark:border-slate-800 text-sm font-bold text-gray-600 dark:text-gray-300 select-none flex-shrink-0">
+                  <Phone className="w-4 h-4 text-gray-400" />
+                  <span>+91</span>
+                </div>
                 <input
                   type="tel"
+                  inputMode="numeric"
                   name="phone"
+                  maxLength={10}
                   value={formData.phone}
                   onChange={handleInputChange}
-                  placeholder="+91 98765 43210"
-                  className="w-full pl-10 pr-3.5 py-2.5 rounded-2xl border border-gray-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50 text-sm text-gray-900 dark:text-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition"
+                  placeholder="9876543210"
+                  className="w-full px-3.5 py-2.5 bg-transparent text-sm text-gray-900 dark:text-white outline-none"
                 />
               </div>
             </div>
