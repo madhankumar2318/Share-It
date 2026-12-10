@@ -607,16 +607,16 @@ public class BorrowRequestService {
                 "PAID".equalsIgnoreCase(req.getPaymentStatus()) ||
                 "ADVANCE_PAID".equalsIgnoreCase(req.getPaymentStatus());
 
-        boolean ownerAllowsPhone = isContactUnlocked && !req.getItem().getOwner().isHidePhoneNumber();
-        boolean borrowerAllowsPhone = isContactUnlocked && !req.getBorrower().isHidePhoneNumber();
+        boolean ownerHidesPhone = req.getItem().getOwner().isHidePhoneNumber();
+        boolean borrowerHidesPhone = req.getBorrower().isHidePhoneNumber();
 
-        String ownerPhone = ownerAllowsPhone
-                ? req.getItem().getOwner().getPhone()
-                : PiiMasker.maskPhone(req.getItem().getOwner().getPhone());
+        String ownerPhone = ownerHidesPhone
+                ? null
+                : (isContactUnlocked ? req.getItem().getOwner().getPhone() : PiiMasker.maskPhone(req.getItem().getOwner().getPhone()));
 
-        String borrowerPhone = borrowerAllowsPhone
-                ? req.getBorrower().getPhone()
-                : PiiMasker.maskPhone(req.getBorrower().getPhone());
+        String borrowerPhone = borrowerHidesPhone
+                ? null
+                : (isContactUnlocked ? req.getBorrower().getPhone() : PiiMasker.maskPhone(req.getBorrower().getPhone()));
 
         return BorrowResponseDto.builder()
                 .id(req.getId())

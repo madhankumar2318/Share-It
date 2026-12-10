@@ -495,15 +495,15 @@ const Settings = () => {
                   </div>
                 </div>
                 <span
-                  className={`relative inline-flex h-5 w-9 flex-shrink-0 items-center rounded-full transition-colors ${
+                  className={`relative inline-flex h-5 w-10 flex-shrink-0 items-center rounded-full transition-colors ${
                     formData.hidePhoneNumber
                       ? 'bg-emerald-600'
                       : 'bg-gray-300 dark:bg-slate-700'
                   }`}
                 >
                   <span
-                    className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white transition-transform ${
-                      formData.hidePhoneNumber ? 'translate-x-4.5' : 'translate-x-1'
+                    className={`inline-block h-4 w-4 transform rounded-full bg-white shadow-xs transition-transform ${
+                      formData.hidePhoneNumber ? 'translate-x-5' : 'translate-x-0.5'
                     }`}
                   />
                 </span>
