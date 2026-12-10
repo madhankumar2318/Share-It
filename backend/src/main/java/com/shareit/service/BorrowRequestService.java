@@ -611,11 +611,11 @@ public class BorrowRequestService {
         boolean borrowerHidesPhone = req.getBorrower().isHidePhoneNumber();
 
         String ownerPhone = ownerHidesPhone
-                ? null
+                ? "+91 **********"
                 : (isContactUnlocked ? req.getItem().getOwner().getPhone() : PiiMasker.maskPhone(req.getItem().getOwner().getPhone()));
 
         String borrowerPhone = borrowerHidesPhone
-                ? null
+                ? "+91 **********"
                 : (isContactUnlocked ? req.getBorrower().getPhone() : PiiMasker.maskPhone(req.getBorrower().getPhone()));
 
         return BorrowResponseDto.builder()

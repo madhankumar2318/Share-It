@@ -36,6 +36,15 @@ public class UserController {
         return ResponseEntity.ok(userService.updateProfile(authentication.getName(), request));
     }
 
+    @PatchMapping("/privacy/hide-phone")
+    public ResponseEntity<UserProfileDto> updateHidePhonePrivacy(
+            Authentication authentication,
+            @RequestBody Map<String, Boolean> payload
+    ) {
+        boolean hidePhoneNumber = payload != null && Boolean.TRUE.equals(payload.get("hidePhoneNumber"));
+        return ResponseEntity.ok(userService.updateHidePhoneNumber(authentication.getName(), hidePhoneNumber));
+    }
+
     @PutMapping("/change-password")
     public ResponseEntity<?> changePassword(
             Authentication authentication,

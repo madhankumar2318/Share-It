@@ -43,6 +43,7 @@ const Settings = () => {
   const fileInputRef = useRef(null);
 
   const [saving, setSaving] = useState(false);
+  const [savingPrivacyToggle, setSavingPrivacyToggle] = useState(false);
   const [uploadingAvatar, setUploadingAvatar] = useState(false);
   const [trustScore, setTrustScore] = useState(null);
 
@@ -176,6 +177,43 @@ const Settings = () => {
   const handleRemoveAvatar = () => {
     setFormData((prev) => ({ ...prev, avatarUrl: '' }));
     toast.info('Profile photo removed. Save changes to confirm.');
+  };
+
+  const handleToggleHidePhone = async () => {
+    if (savingPrivacyToggle) return;
+    const nextValue = !formData.hidePhoneNumber;
+
+    // Optimistic UI & AuthContext update so navigating away keeps the choice immediately
+    setFormData((prev) => ({ ...prev, hidePhoneNumber: nextValue }));
+    if (user) {
+      updateUser({ ...user, hidePhoneNumber: nextValue });
+    }
+
+    setSavingPrivacyToggle(true);
+    try {
+      const res = await api.patch('/users/privacy/hide-phone', {
+        hidePhoneNumber: nextValue,
+      });
+      const persisted = Boolean(res.data?.hidePhoneNumber ?? nextValue);
+      setFormData((prev) => ({ ...prev, hidePhoneNumber: persisted }));
+      if (user) {
+        updateUser({ ...user, hidePhoneNumber: persisted });
+      }
+      toast.success(
+        persisted
+          ? 'Phone number is now hidden everywhere (+91 **********) 🔒'
+          : 'Phone number will unlock after request acceptance'
+      );
+    } catch (err) {
+      // Revert on failure
+      setFormData((prev) => ({ ...prev, hidePhoneNumber: !nextValue }));
+      if (user) {
+        updateUser({ ...user, hidePhoneNumber: !nextValue });
+      }
+      toast.error(err.response?.data?.message || 'Failed to update phone privacy setting.');
+    } finally {
+      setSavingPrivacyToggle(false);
+    }
   };
 
   const handleSubmit = async (e) => {
@@ -468,9 +506,8 @@ const Settings = () => {
               {/* Always Hide Phone Number Privacy Toggle */}
               <button
                 type="button"
-                onClick={() =>
-                  setFormData((prev) => ({ ...prev, hidePhoneNumber: !prev.hidePhoneNumber }))
-                }
+                onClick={handleToggleHidePhone}
+                disabled={savingPrivacyToggle}
                 className={`w-full mt-2 p-3 rounded-2xl border text-left transition flex items-center justify-between gap-3 ${
                   formData.hidePhoneNumber
                     ? 'bg-emerald-50/80 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-800'

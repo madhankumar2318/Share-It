@@ -84,6 +84,25 @@ public class UserService {
         return mapToDto(savedUser, newToken);
     }
 
+    @Transactional
+    public UserProfileDto updateHidePhoneNumber(String currentEmail, boolean hidePhoneNumber) {
+        User user = userRepository.findByEmail(currentEmail.toLowerCase().trim())
+                .orElseThrow(() -> new IllegalArgumentException("User not found: " + currentEmail));
+
+        user.setHidePhoneNumber(hidePhoneNumber);
+        User savedUser = userRepository.save(user);
+
+        auditLogService.log(
+                "USER_PRIVACY_UPDATED",
+                "USER",
+                savedUser.getId(),
+                currentEmail,
+                "Updated hidePhoneNumber to " + hidePhoneNumber
+        );
+
+        return mapToDto(savedUser, null);
+    }
+
     @Transactional(readOnly = true)
     public UserProfileDto getPublicProfile(Long userId) {
         User user = userRepository.findById(userId)
