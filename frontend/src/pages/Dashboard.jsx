@@ -747,11 +747,11 @@ const Dashboard = () => {
                                   <RefreshCw className="w-4 h-4" />
                                 </span>
                                 <div>
-                                  <div className="flex items-center gap-2">
+                                  <div className="flex flex-wrap items-center gap-2">
                                     <span className="text-xs font-black text-amber-950 dark:text-amber-100 uppercase tracking-wide">
                                       🔄 Extension Requested by {req.borrowerName}
                                     </span>
-                                    <span className="px-2 py-0.5 bg-amber-200 dark:bg-amber-900 text-amber-900 dark:text-amber-100 rounded-md text-[10px] font-bold">
+                                    <span className="px-2 py-0.5 bg-amber-200 dark:bg-amber-900 text-amber-900 dark:text-amber-100 rounded-md text-[10px] font-bold whitespace-nowrap shrink-0">
                                       +{extraDays} {extraDays === 1 ? 'Day' : 'Days'}
                                     </span>
                                   </div>
@@ -774,19 +774,19 @@ const Dashboard = () => {
                                   )}
                                 </div>
                               </div>
-                              <div className="flex items-center gap-2 self-end sm:self-auto shrink-0">
+                              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto shrink-0">
                                 <button
                                   type="button"
                                   onClick={() => handleRespondExtension(req.id, true)}
-                                  className="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-xs transition hover:scale-102 flex items-center gap-1.5"
+                                  className="px-3.5 py-2.5 sm:py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-xs transition hover:scale-102 flex items-center justify-center gap-1.5 whitespace-nowrap"
                                 >
-                                  <CheckCircle2 className="w-3.5 h-3.5" />
-                                  <span>Approve (+{extraDays}d{dailyRate > 0 ? ` &bull; +₹${extraRental}` : ''})</span>
+                                  <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                                  <span>Approve (+{extraDays}d{dailyRate > 0 ? ` • +₹${extraRental}` : ''})</span>
                                 </button>
                                 <button
                                   type="button"
                                   onClick={() => handleRespondExtension(req.id, false)}
-                                  className="px-3.5 py-2 bg-white dark:bg-slate-800 hover:bg-gray-100 dark:hover:bg-slate-700 text-red-600 dark:text-red-400 rounded-xl text-xs font-bold border border-red-200 dark:border-red-900 transition"
+                                  className="px-3.5 py-2.5 sm:py-2 bg-white dark:bg-slate-800 hover:bg-gray-100 dark:hover:bg-slate-700 text-red-600 dark:text-red-400 rounded-xl text-xs font-bold border border-red-200 dark:border-red-900 transition flex items-center justify-center gap-1 whitespace-nowrap"
                                 >
                                   ✕ Decline
                                 </button>
@@ -1416,7 +1416,7 @@ const Dashboard = () => {
                                 </span>
                                 {hasReminder && (
                                   <span className="px-2 py-0.5 rounded-full text-[10px] bg-amber-200 dark:bg-amber-900 text-amber-900 dark:text-amber-100 font-bold">
-                                    Nudged by Lender
+                                    Reminded by Lender
                                   </span>
                                 )}
                               </div>

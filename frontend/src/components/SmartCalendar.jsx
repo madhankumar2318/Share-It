@@ -284,27 +284,34 @@ const SmartCalendar = ({
           </span>
         </div>
 
-        {startDate && (
-          <div className="flex items-center gap-2">
-            <span className="font-semibold text-emerald-700 dark:text-emerald-300">
-              {startDate}
-              {endDate ? ` → ${endDate}` : ' (pick return date)'}
-              {selectedDuration && (
-                <span className="ml-1.5 px-2 py-0.5 bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-200 rounded-md font-bold text-[10px]">
-                  {selectedDuration} {selectedDuration === 1 ? 'day' : 'days'}
-                </span>
-              )}
-            </span>
-            <button
-              type="button"
-              onClick={handleClearSelection}
-              className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition"
-              title="Reset selection"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-            </button>
-          </div>
-        )}
+        {startDate && (() => {
+          const formatDMY = (str) => {
+            if (!str) return '';
+            const parts = str.split('-');
+            return parts.length === 3 ? `${parts[2]}-${parts[1]}-${parts[0]}` : str;
+          };
+          return (
+            <div className="flex items-center gap-2">
+              <span className="font-semibold text-emerald-700 dark:text-emerald-300">
+                {formatDMY(startDate)}
+                {endDate ? ` → ${formatDMY(endDate)}` : ' (pick return date)'}
+                {selectedDuration && (
+                  <span className="ml-1.5 px-2 py-0.5 bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-200 rounded-md font-bold text-[10px]">
+                    {selectedDuration} {selectedDuration === 1 ? 'day' : 'days'}
+                  </span>
+                )}
+              </span>
+              <button
+                type="button"
+                onClick={handleClearSelection}
+                className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition"
+                title="Reset selection"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          );
+        })()}
       </div>
     </div>
   );

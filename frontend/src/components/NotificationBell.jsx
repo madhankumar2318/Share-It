@@ -21,7 +21,12 @@ import {
 const formatTimeAgo = (dateStr) => {
   if (!dateStr) return '';
   const now = new Date();
-  const past = new Date(dateStr);
+  // Backend LocalDateTime is in UTC without a 'Z' suffix; append 'Z' so JS parses it as UTC
+  const normalizedDateStr =
+    typeof dateStr === 'string' && !dateStr.endsWith('Z') && !/[+-]\d{2}:?\d{2}$/.test(dateStr)
+      ? `${dateStr}Z`
+      : dateStr;
+  const past = new Date(normalizedDateStr);
   const diffSec = Math.floor((now - past) / 1000);
 
   if (diffSec < 60) return 'Just now';

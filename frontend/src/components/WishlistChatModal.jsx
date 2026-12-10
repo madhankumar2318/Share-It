@@ -142,10 +142,14 @@ const WishlistChatModal = ({
             messages.map((msg) => {
               const isMine = msg.senderId === user?.id;
               const timeStr = msg.createdAt
-                ? new Date(msg.createdAt).toLocaleTimeString([], {
-                    hour: '2-digit',
-                    minute: '2-digit',
-                  })
+                ? (() => {
+                    const raw = msg.createdAt;
+                    const utc = typeof raw === 'string' && !raw.endsWith('Z') && !/[+-]\d{2}:?\d{2}$/.test(raw) ? `${raw}Z` : raw;
+                    return new Date(utc).toLocaleTimeString([], {
+                      hour: '2-digit',
+                      minute: '2-digit',
+                    });
+                  })()
                 : '';
 
               return (

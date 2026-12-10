@@ -115,7 +115,12 @@ const ChatModal = ({ isOpen, onClose, request }) => {
                   </div>
                   <div className="text-[9px] text-gray-400 dark:text-gray-500 mt-0.5 px-1 flex items-center gap-1">
                     <Clock className="w-2.5 h-2.5" />
-                    {new Date(msg.sentAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                    {(() => {
+                      const raw = msg.sentAt;
+                      if (!raw) return '';
+                      const utc = typeof raw === 'string' && !raw.endsWith('Z') && !/[+-]\d{2}:?\d{2}$/.test(raw) ? `${raw}Z` : raw;
+                      return new Date(utc).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                    })()}
                   </div>
                 </div>
               );
