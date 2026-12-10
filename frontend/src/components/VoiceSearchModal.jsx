@@ -1,20 +1,15 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Mic, MicOff, X, Sparkles, Globe2, ArrowRight, Check } from 'lucide-react';
-import { SUPPORTED_LANGUAGES, mapRegionalVoiceToKeywords } from '../utils/regionalKeywords';
+import { Mic, MicOff, X, Sparkles, ArrowRight } from 'lucide-react';
+import { mapRegionalVoiceToKeywords } from '../utils/regionalKeywords';
 import { useToast } from '../context/ToastContext';
 
 const VoiceSearchModal = ({ isOpen, onClose, onSearchSubmit }) => {
   const toast = useToast();
-  const [selectedLang, setSelectedLang] = useState(() => {
-    return localStorage.getItem('shareit_voice_lang') || 'en-IN';
-  });
   const [isListening, setIsListening] = useState(false);
   const [transcript, setTranscript] = useState('');
   const [interimTranscript, setInterimTranscript] = useState('');
   const [notice, setNotice] = useState('');
   const recognitionRef = useRef(null);
-
-  const selectedLangObj = SUPPORTED_LANGUAGES.find((l) => l.code === selectedLang) || SUPPORTED_LANGUAGES[0];
 
   // Battle-tested startVoice pattern (identical to working ai-grievance-system)
   const startVoice = async () => {
@@ -62,7 +57,7 @@ const VoiceSearchModal = ({ isOpen, onClose, onSearchSubmit }) => {
       const rec = new SpeechRec();
       rec.continuous = true;
       rec.interimResults = true;
-      rec.lang = selectedLang || 'en-IN';
+      rec.lang = 'en-IN';
 
       let finalAccumulated = transcript;
 
@@ -134,15 +129,6 @@ const VoiceSearchModal = ({ isOpen, onClose, onSearchSubmit }) => {
     };
   }, [isOpen]);
 
-  const handleLanguageChange = (langCode) => {
-    setSelectedLang(langCode);
-    localStorage.setItem('shareit_voice_lang', langCode);
-    stopVoice();
-    setTranscript('');
-    setInterimTranscript('');
-    setNotice('');
-  };
-
   const handleApplySearch = (customQuery = null) => {
     const rawText = customQuery || transcript || interimTranscript;
     if (!rawText.trim()) {
@@ -172,8 +158,8 @@ const VoiceSearchModal = ({ isOpen, onClose, onSearchSubmit }) => {
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Multilingual Voice Search"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs animate-fade-in"
+      aria-label="Voice Search"
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-fade-in"
       onClick={onClose}
     >
       <div
@@ -187,14 +173,11 @@ const VoiceSearchModal = ({ isOpen, onClose, onSearchSubmit }) => {
               <Mic className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-gray-900 dark:text-white flex items-center gap-2">
-                Regional Voice Search
-                <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 rounded-full">
-                  100% Free
-                </span>
+              <h3 className="text-base font-bold text-gray-900 dark:text-white">
+                Voice Search
               </h3>
               <p className="text-xs text-gray-500 dark:text-gray-400">
-                Speak in your preferred Indian language or dialect
+                Speak an item name to search your neighborhood
               </p>
             </div>
           </div>
@@ -205,35 +188,6 @@ const VoiceSearchModal = ({ isOpen, onClose, onSearchSubmit }) => {
           >
             <X className="w-5 h-5" />
           </button>
-        </div>
-
-        {/* Language Selection Chips */}
-        <div className="p-4 bg-slate-50 dark:bg-slate-800/40 border-b border-gray-100 dark:border-slate-800 space-y-2">
-          <div className="flex items-center gap-1.5 text-xs font-semibold text-gray-600 dark:text-gray-300">
-            <Globe2 className="w-3.5 h-3.5 text-emerald-500" />
-            <span>Select Speaking Language:</span>
-          </div>
-          <div className="flex flex-wrap gap-1.5">
-            {SUPPORTED_LANGUAGES.map((lang) => {
-              const isSelected = selectedLang === lang.code;
-              return (
-                <button
-                  key={lang.code}
-                  type="button"
-                  onClick={() => handleLanguageChange(lang.code)}
-                  className={`px-2.5 py-1 rounded-xl text-xs font-medium transition flex items-center gap-1.5 border ${
-                    isSelected
-                      ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs'
-                      : 'bg-white dark:bg-slate-900 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-slate-700 hover:bg-gray-100 dark:hover:bg-slate-800'
-                  }`}
-                >
-                  <span>{lang.flag}</span>
-                  <span>{lang.nativeName}</span>
-                  {isSelected && <Check className="w-3 h-3 stroke-[3]" />}
-                </button>
-              );
-            })}
-          </div>
         </div>
 
         {/* Central Audio Waves & Mic Animation */}
@@ -265,11 +219,11 @@ const VoiceSearchModal = ({ isOpen, onClose, onSearchSubmit }) => {
               <span className="text-sm font-bold text-gray-800 dark:text-gray-200 flex items-center justify-center gap-2">
                 <span className={`w-2.5 h-2.5 rounded-full ${isListening ? 'bg-red-500 animate-ping' : 'bg-emerald-600'}`} />
                 {isListening
-                  ? `Listening in ${selectedLangObj.nativeName} (${selectedLangObj.name})...`
+                  ? 'Listening...'
                   : 'Tap the microphone to speak'}
               </span>
               <p className="text-xs text-gray-500 dark:text-gray-400">
-                {isListening ? 'Speak now... Your words will appear below' : 'Speak in your preferred language or type manually'}
+                {isListening ? 'Speak now... Your words will appear below' : 'Speak clearly or type below to search'}
               </p>
             </div>
           </div>
