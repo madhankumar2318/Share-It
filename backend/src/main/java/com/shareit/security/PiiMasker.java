@@ -59,7 +59,7 @@ public final class PiiMasker {
     }
 
     /**
-     * Masks a phone number showing only the country code and first 2 digits (e.g. "+91 63********").
+     * Masks a phone number showing only the country code and first 4 digits (e.g. "+91 6369******").
      */
     public static String maskPhonePrefixOnly(String phone) {
         if (phone == null || phone.trim().isEmpty()) {
@@ -68,9 +68,9 @@ public final class PiiMasker {
         String digits = phone.replaceAll("\\D", "");
         if (digits.length() >= 10) {
             String local = digits.substring(digits.length() - 10);
-            return "+91 " + local.substring(0, 2) + "********";
+            return "+91 " + local.substring(0, 4) + "******";
         }
-        return "+91 ********";
+        return "+91 **********";
     }
 
     /**
