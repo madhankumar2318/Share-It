@@ -83,6 +83,7 @@ const Settings = () => {
     neighborhood: user?.neighborhood || '',
     bio: user?.bio || '',
     avatarUrl: user?.avatarUrl || '',
+    hidePhoneNumber: Boolean(user?.hidePhoneNumber),
   }));
 
   // Fetch latest profile details & trust score silently in background
@@ -98,6 +99,7 @@ const Settings = () => {
             neighborhood: res.data.neighborhood || '',
             bio: res.data.bio || '',
             avatarUrl: res.data.avatarUrl || '',
+            hidePhoneNumber: Boolean(res.data.hidePhoneNumber),
           });
         }
         if (user?.id) {
@@ -114,6 +116,7 @@ const Settings = () => {
             neighborhood: user.neighborhood || '',
             bio: user.bio || '',
             avatarUrl: user.avatarUrl || '',
+            hidePhoneNumber: Boolean(user.hidePhoneNumber),
           });
         }
       }
@@ -202,6 +205,7 @@ const Settings = () => {
         neighborhood: formData.neighborhood.trim(),
         bio: formData.bio.trim(),
         avatarUrl: formData.avatarUrl,
+        hidePhoneNumber: Boolean(formData.hidePhoneNumber),
       });
 
       updateUser(
@@ -213,6 +217,7 @@ const Settings = () => {
           neighborhood: res.data.neighborhood,
           bio: res.data.bio,
           avatarUrl: res.data.avatarUrl,
+          hidePhoneNumber: Boolean(res.data.hidePhoneNumber),
         },
         res.data.token
       );
@@ -459,6 +464,50 @@ const Settings = () => {
                   className="w-full px-3.5 py-2.5 bg-transparent text-sm text-gray-900 dark:text-white outline-none"
                 />
               </div>
+
+              {/* Always Hide Phone Number Privacy Toggle */}
+              <button
+                type="button"
+                onClick={() =>
+                  setFormData((prev) => ({ ...prev, hidePhoneNumber: !prev.hidePhoneNumber }))
+                }
+                className={`w-full mt-2 p-3 rounded-2xl border text-left transition flex items-center justify-between gap-3 ${
+                  formData.hidePhoneNumber
+                    ? 'bg-emerald-50/80 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-800'
+                    : 'bg-slate-50/60 dark:bg-slate-950/40 border-gray-200 dark:border-slate-800 hover:border-gray-300 dark:hover:border-slate-700'
+                }`}
+              >
+                <div className="flex items-start gap-2.5 min-w-0">
+                  <Lock
+                    className={`w-4 h-4 mt-0.5 flex-shrink-0 ${
+                      formData.hidePhoneNumber
+                        ? 'text-emerald-600 dark:text-emerald-400'
+                        : 'text-gray-400'
+                    }`}
+                  />
+                  <div className="min-w-0">
+                    <div className="text-xs font-bold text-gray-900 dark:text-white">
+                      Always hide my phone number
+                    </div>
+                    <p className="text-[11px] text-gray-500 dark:text-gray-400 leading-snug mt-0.5">
+                      Keep your number masked even after a borrow request is accepted. Use built-in Chat instead.
+                    </p>
+                  </div>
+                </div>
+                <span
+                  className={`relative inline-flex h-5 w-9 flex-shrink-0 items-center rounded-full transition-colors ${
+                    formData.hidePhoneNumber
+                      ? 'bg-emerald-600'
+                      : 'bg-gray-300 dark:bg-slate-700'
+                  }`}
+                >
+                  <span
+                    className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white transition-transform ${
+                      formData.hidePhoneNumber ? 'translate-x-4.5' : 'translate-x-1'
+                    }`}
+                  />
+                </span>
+              </button>
             </div>
 
             {/* Neighborhood / Apartment Tag */}

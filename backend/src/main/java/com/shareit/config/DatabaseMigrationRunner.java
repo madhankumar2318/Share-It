@@ -43,9 +43,11 @@ public class DatabaseMigrationRunner implements CommandLineRunner {
                 jdbcTemplate.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS avatar_url VARCHAR(500);");
                 jdbcTemplate.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS role VARCHAR(50) DEFAULT 'USER';");
                 jdbcTemplate.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS active BOOLEAN DEFAULT TRUE;");
+                jdbcTemplate.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS hide_phone_number BOOLEAN DEFAULT FALSE;");
                 jdbcTemplate.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP;");
                 jdbcTemplate.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP;");
                 jdbcTemplate.execute("UPDATE users SET active = TRUE WHERE active IS NULL;");
+                jdbcTemplate.execute("UPDATE users SET hide_phone_number = FALSE WHERE hide_phone_number IS NULL;");
                 jdbcTemplate.execute("UPDATE users SET role = 'USER' WHERE role IS NULL;");
                 log.info("Users table schema verified successfully (active=true, role, profile fields).");
             } catch (Exception e) {

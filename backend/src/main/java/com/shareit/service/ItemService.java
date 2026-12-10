@@ -233,7 +233,8 @@ public class ItemService {
                 !borrowRequestRepository.findConflictingAcceptedRequests(item.getId(), LocalDate.now(), LocalDate.now()).isEmpty();
 
         String rawPhone = item.getOwner().getPhone();
-        String displayPhone = includeRawPhone ? rawPhone : PiiMasker.maskPhone(rawPhone);
+        boolean canShowRawPhone = includeRawPhone && !item.getOwner().isHidePhoneNumber();
+        String displayPhone = canShowRawPhone ? rawPhone : PiiMasker.maskPhone(rawPhone);
 
         return ItemResponseDto.builder()
                 .id(item.getId())

@@ -37,6 +37,10 @@ public class User {
 
     private String phone;
 
+    @Column(nullable = false, columnDefinition = "boolean default false")
+    @Builder.Default
+    private boolean hidePhoneNumber = false;
+
     @Column(length = 150)
     private String neighborhood;
 

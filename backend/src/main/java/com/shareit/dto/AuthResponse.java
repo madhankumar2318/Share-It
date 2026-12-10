@@ -20,4 +20,5 @@ public class AuthResponse {
     private String neighborhood;
     private String bio;
     private String avatarUrl;
+    private boolean hidePhoneNumber;
 }

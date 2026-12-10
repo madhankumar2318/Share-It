@@ -67,6 +67,9 @@ public class UserService {
         user.setNeighborhood(request.getNeighborhood() != null ? HtmlSanitizer.sanitize(request.getNeighborhood()) : null);
         user.setBio(request.getBio() != null ? HtmlSanitizer.sanitize(request.getBio()) : null);
         user.setAvatarUrl(request.getAvatarUrl() != null && !request.getAvatarUrl().isBlank() ? request.getAvatarUrl().trim() : null);
+        if (request.getHidePhoneNumber() != null) {
+            user.setHidePhoneNumber(request.getHidePhoneNumber());
+        }
 
         User savedUser = userRepository.save(user);
 
@@ -183,6 +186,7 @@ public class UserService {
                 .neighborhood(user.getNeighborhood())
                 .bio(user.getBio())
                 .avatarUrl(user.getAvatarUrl())
+                .hidePhoneNumber(user.isHidePhoneNumber())
                 .role(user.getRole().name())
                 .createdAt(user.getCreatedAt())
                 .token(token)

@@ -601,17 +601,20 @@ public class BorrowRequestService {
                 ? userTrustService.getTrustScore(req.getBorrower().getId())
                 : null;
 
-        // Privacy Guard: Only reveal full contact numbers once request is formally ACCEPTED or PAID
+        // Privacy Guard: Reveal phone numbers only after acceptance AND only if user has not enabled "hidePhoneNumber"
         boolean isContactUnlocked = req.getStatus() == RequestStatus.ACCEPTED ||
                 req.getStatus() == RequestStatus.RETURNED ||
                 "PAID".equalsIgnoreCase(req.getPaymentStatus()) ||
                 "ADVANCE_PAID".equalsIgnoreCase(req.getPaymentStatus());
 
-        String ownerPhone = isContactUnlocked
+        boolean ownerAllowsPhone = isContactUnlocked && !req.getItem().getOwner().isHidePhoneNumber();
+        boolean borrowerAllowsPhone = isContactUnlocked && !req.getBorrower().isHidePhoneNumber();
+
+        String ownerPhone = ownerAllowsPhone
                 ? req.getItem().getOwner().getPhone()
                 : PiiMasker.maskPhone(req.getItem().getOwner().getPhone());
 
-        String borrowerPhone = isContactUnlocked
+        String borrowerPhone = borrowerAllowsPhone
                 ? req.getBorrower().getPhone()
                 : PiiMasker.maskPhone(req.getBorrower().getPhone());
 

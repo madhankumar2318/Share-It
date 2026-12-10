@@ -73,6 +73,7 @@ public class AuthService {
                 .neighborhood(savedUser.getNeighborhood())
                 .bio(savedUser.getBio())
                 .avatarUrl(savedUser.getAvatarUrl())
+                .hidePhoneNumber(savedUser.isHidePhoneNumber())
                 .build();
     }
 
@@ -109,6 +110,7 @@ public class AuthService {
                 .neighborhood(user.getNeighborhood())
                 .bio(user.getBio())
                 .avatarUrl(user.getAvatarUrl())
+                .hidePhoneNumber(user.isHidePhoneNumber())
                 .build();
     }
 
@@ -130,6 +132,7 @@ public class AuthService {
                 .neighborhood(user.getNeighborhood())
                 .bio(user.getBio())
                 .avatarUrl(user.getAvatarUrl())
+                .hidePhoneNumber(user.isHidePhoneNumber())
                 .build();
     }
 

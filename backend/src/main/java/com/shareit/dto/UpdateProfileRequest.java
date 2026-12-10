@@ -38,4 +38,6 @@ public class UpdateProfileRequest {
         message = "Avatar URL must be a valid HTTP(S) URL or a relative uploaded file path"
     )
     private String avatarUrl;
+
+    private Boolean hidePhoneNumber;
 }

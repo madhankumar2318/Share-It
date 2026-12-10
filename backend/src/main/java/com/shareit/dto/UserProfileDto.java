@@ -19,6 +19,7 @@ public class UserProfileDto {
     private String neighborhood;
     private String bio;
     private String avatarUrl;
+    private boolean hidePhoneNumber;
     private String role;
     private LocalDateTime createdAt;
     private String token; // Non-null if email changed requiring new token
