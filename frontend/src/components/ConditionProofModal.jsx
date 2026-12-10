@@ -369,29 +369,35 @@ const ConditionProofModal = ({
               )}
             </div>
 
-            {/* Upload / Replace Action */}
+            {/* Upload / Replace Action — Lender only */}
             <div className="pt-2">
-              <label className="inline-flex items-center justify-center gap-1.5 w-full py-2 px-3 bg-white dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 rounded-xl text-xs font-semibold cursor-pointer transition">
-                {uploadingStage === 'pickup' ? (
-                  <>
-                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                    Uploading...
-                  </>
-                ) : (
-                  <>
-                    <Upload className="w-3.5 h-3.5" />
-                    {pickupPhotoUrl ? 'Update Pickup Photo' : 'Upload Pickup Photo'}
-                  </>
-                )}
-                <input
-                  type="file"
-                  accept="image/*"
-                  capture="environment"
-                  className="hidden"
-                  onChange={(e) => handleFileUpload(e, 'pickup')}
-                  disabled={uploadingStage !== null}
-                />
-              </label>
+              {isOwner ? (
+                <label className="inline-flex items-center justify-center gap-1.5 w-full py-2 px-3 bg-white dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 rounded-xl text-xs font-semibold cursor-pointer transition">
+                  {uploadingStage === 'pickup' ? (
+                    <>
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                      Uploading...
+                    </>
+                  ) : (
+                    <>
+                      <Upload className="w-3.5 h-3.5" />
+                      {pickupPhotoUrl ? 'Update Pickup Photo' : 'Upload Pickup Photo'}
+                    </>
+                  )}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    capture="environment"
+                    className="hidden"
+                    onChange={(e) => handleFileUpload(e, 'pickup')}
+                    disabled={uploadingStage !== null}
+                  />
+                </label>
+              ) : (
+                <p className="text-[11px] text-center text-slate-500 dark:text-slate-400 py-1.5">
+                  Pickup snapshot is uploaded by the Lender.
+                </p>
+              )}
             </div>
           </div>
 
@@ -515,29 +521,35 @@ const ConditionProofModal = ({
               )}
             </div>
 
-            {/* Upload / Replace Action */}
+            {/* Upload / Replace Action — Borrower only */}
             <div className="pt-2">
-              <label className="inline-flex items-center justify-center gap-1.5 w-full py-2 px-3 bg-white dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-950/40 border border-blue-300 dark:border-blue-800 text-blue-700 dark:text-blue-300 rounded-xl text-xs font-semibold cursor-pointer transition">
-                {uploadingStage === 'return' ? (
-                  <>
-                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                    Uploading...
-                  </>
-                ) : (
-                  <>
-                    <Upload className="w-3.5 h-3.5" />
-                    {returnPhotoUrl ? 'Update Return Photo' : 'Upload Return Photo'}
-                  </>
-                )}
-                <input
-                  type="file"
-                  accept="image/*"
-                  capture="environment"
-                  className="hidden"
-                  onChange={(e) => handleFileUpload(e, 'return')}
-                  disabled={uploadingStage !== null}
-                />
-              </label>
+              {!isOwner ? (
+                <label className="inline-flex items-center justify-center gap-1.5 w-full py-2 px-3 bg-white dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-950/40 border border-blue-300 dark:border-blue-800 text-blue-700 dark:text-blue-300 rounded-xl text-xs font-semibold cursor-pointer transition">
+                  {uploadingStage === 'return' ? (
+                    <>
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                      Uploading...
+                    </>
+                  ) : (
+                    <>
+                      <Upload className="w-3.5 h-3.5" />
+                      {returnPhotoUrl ? 'Update Return Photo' : 'Upload Return Photo'}
+                    </>
+                  )}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    capture="environment"
+                    className="hidden"
+                    onChange={(e) => handleFileUpload(e, 'return')}
+                    disabled={uploadingStage !== null}
+                  />
+                </label>
+              ) : (
+                <p className="text-[11px] text-center text-slate-500 dark:text-slate-400 py-1.5">
+                  Return snapshot is uploaded by the Borrower.
+                </p>
+              )}
             </div>
           </div>
         </div>
