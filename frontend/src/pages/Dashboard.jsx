@@ -1360,7 +1360,7 @@ const Dashboard = () => {
                               type="button"
                               onClick={() => handleQuick1DayExtension(req)}
                               disabled={extendingRequestId === req.id}
-                              className="w-full sm:w-auto px-3.5 py-2 bg-amber-50 dark:bg-amber-500/15 hover:bg-amber-100 dark:hover:bg-amber-500/25 text-amber-800 dark:text-amber-300 border border-amber-300/80 dark:border-amber-500/35 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 whitespace-nowrap"
+                              className="w-full sm:w-auto px-3.5 py-2 bg-emerald-50 dark:bg-emerald-500/15 hover:bg-emerald-100 dark:hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 border border-emerald-300/80 dark:border-emerald-500/35 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 whitespace-nowrap"
                               title="Request 1 extra day automatically"
                             >
                               <RefreshCw className={`w-3.5 h-3.5 ${extendingRequestId === req.id ? 'animate-spin' : ''}`} />
