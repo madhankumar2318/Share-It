@@ -582,7 +582,7 @@ const Dashboard = () => {
       {/* Dashboard Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-black text-gray-900 dark:text-white tracking-tight">Community Hub</h1>
+          <h1 className="text-2xl sm:text-3xl font-black text-gray-900 dark:text-white tracking-tight">My Dashboard</h1>
           <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
             Manage your items as a Lender and your requests as a Borrower
           </p>
@@ -607,7 +607,7 @@ const Dashboard = () => {
           }`}
         >
           <ArrowUpRight className="w-4 h-4" />
-          Lender Hub
+          Lending
           <span className="ml-1 bg-gray-100 dark:bg-slate-800 text-gray-700 dark:text-gray-300 px-2 py-0.5 rounded-full text-xs">
             {myItems.length} items / {receivedRequests.length} requests
           </span>
@@ -622,7 +622,7 @@ const Dashboard = () => {
           }`}
         >
           <ArrowDownLeft className="w-4 h-4" />
-          Borrower Hub
+          Borrowing
           <span className="ml-1 bg-gray-100 dark:bg-slate-800 text-gray-700 dark:text-gray-300 px-2 py-0.5 rounded-full text-xs">
             {myBorrowRequests.length} requests
           </span>
@@ -1099,7 +1099,7 @@ const Dashboard = () => {
                           }
                           className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition border ${
                             isReminderRecentlySent(req.lastReminderSentAt)
-                              ? 'bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 border-slate-200 dark:border-slate-700 cursor-not-allowed'
+                              ? 'bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-300/90 border-emerald-200 dark:border-emerald-800/50 cursor-default'
                               : 'bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-100 dark:hover:bg-amber-900/60 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800/60 shadow-2xs'
                           }`}
                         >
@@ -1107,7 +1107,7 @@ const Dashboard = () => {
                           {sendingReminderId === req.id ? (
                             'Sending...'
                           ) : isReminderRecentlySent(req.lastReminderSentAt) ? (
-                            `Reminded (${formatReminderTime(req.lastReminderSentAt)})`
+                            `✓ Reminded (${formatReminderTime(req.lastReminderSentAt)})`
                           ) : (
                             'Gentle Reminder'
                           )}
@@ -1360,7 +1360,7 @@ const Dashboard = () => {
                               type="button"
                               onClick={() => handleQuick1DayExtension(req)}
                               disabled={extendingRequestId === req.id}
-                              className="w-full sm:w-auto px-3.5 py-2 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white rounded-xl text-xs font-bold shadow-xs transition hover:scale-102 flex items-center justify-center gap-1.5 whitespace-nowrap"
+                              className="w-full sm:w-auto px-3.5 py-2 bg-amber-50 dark:bg-amber-500/15 hover:bg-amber-100 dark:hover:bg-amber-500/25 text-amber-800 dark:text-amber-300 border border-amber-300/80 dark:border-amber-500/35 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 whitespace-nowrap"
                               title="Request 1 extra day automatically"
                             >
                               <RefreshCw className={`w-3.5 h-3.5 ${extendingRequestId === req.id ? 'animate-spin' : ''}`} />
