@@ -949,12 +949,12 @@ public class BorrowRequestService {
             throw new IllegalArgumentException("Cannot send reminder for an inactive or already returned booking");
         }
 
-        // Rate limit: Allow max 1 manual reminder every 12 hours
+        // Rate limit: Allow max 1 manual reminder every 4 hours
         if (request.getLastReminderSentAt() != null) {
             long hoursSinceLast = java.time.Duration.between(request.getLastReminderSentAt(), java.time.LocalDateTime.now()).toHours();
-            if (hoursSinceLast < 12) {
-                long hoursLeft = 12 - hoursSinceLast;
-                throw new IllegalArgumentException("A return reminder was already sent recently. You can nudge again in " + hoursLeft + " hour(s).");
+            if (hoursSinceLast < 4) {
+                long hoursLeft = 4 - hoursSinceLast;
+                throw new IllegalArgumentException("A return reminder was already sent recently. You can remind again in " + hoursLeft + " hour(s).");
             }
         }
 

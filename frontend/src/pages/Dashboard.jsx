@@ -373,7 +373,7 @@ const Dashboard = () => {
   const isReminderRecentlySent = (lastReminderSentAt) => {
     if (!lastReminderSentAt) return false;
     const diffHours = (new Date() - new Date(lastReminderSentAt)) / (1000 * 60 * 60);
-    return diffHours < 12;
+    return diffHours < 4;
   };
 
   const formatReminderTime = (lastReminderSentAt) => {
@@ -1094,7 +1094,7 @@ const Dashboard = () => {
                           disabled={sendingReminderId === req.id || isReminderRecentlySent(req.lastReminderSentAt)}
                           title={
                             isReminderRecentlySent(req.lastReminderSentAt)
-                              ? `Gentle reminder already sent at ${formatReminderTime(req.lastReminderSentAt)} (throttled to 1 per 12h)`
+                              ? `Gentle reminder already sent at ${formatReminderTime(req.lastReminderSentAt)} (cooldown: 4h)`
                               : `Send a gentle in-app return reminder to ${req.borrowerName}`
                           }
                           className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition border ${
