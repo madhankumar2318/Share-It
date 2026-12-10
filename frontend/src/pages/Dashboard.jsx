@@ -102,17 +102,17 @@ const FinancialSummaryCard = ({ req, isLender, onSettleRefund, isSettling }) => 
   const status = req.paymentStatus || 'FREE';
 
   return (
-    <div className="p-3.5 bg-gradient-to-r from-amber-50/90 to-orange-50/70 dark:from-amber-950/30 dark:to-orange-950/20 border border-amber-200/90 dark:border-amber-800/60 rounded-xl space-y-2.5 text-xs shadow-2xs">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-amber-200/60 dark:border-amber-800/40 pb-2">
+    <div className="p-3.5 bg-slate-50/90 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700/70 rounded-xl space-y-2.5 text-xs shadow-2xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200/80 dark:border-slate-700/60 pb-2">
         <div className="flex items-center gap-2">
-          <div className="p-1.5 bg-amber-500 text-white rounded-lg flex-shrink-0 shadow-2xs">
+          <div className="p-1.5 bg-indigo-600 text-white rounded-lg flex-shrink-0 shadow-2xs">
             <Coins className="w-3.5 h-3.5" />
           </div>
           <div>
-            <span className="font-extrabold text-amber-950 dark:text-amber-200">
+            <span className="font-extrabold text-slate-900 dark:text-slate-100">
               Pricing & Caution Deposit
             </span>
-            <span className="text-[11px] text-amber-700/80 dark:text-amber-400 ml-1.5 font-medium">
+            <span className="text-[11px] text-slate-500 dark:text-slate-400 ml-1.5 font-medium">
               ({rate > 0 ? `₹${rate}/day` : 'Free Daily Use'} &bull; ₹{deposit} Advance)
             </span>
           </div>
@@ -140,11 +140,11 @@ const FinancialSummaryCard = ({ req, isLender, onSettleRefund, isSettling }) => 
 
       {/* Grid of values */}
       <div className="grid grid-cols-3 gap-2 text-center font-mono">
-        <div className="p-2 bg-white/80 dark:bg-slate-900/70 rounded-lg border border-amber-200/60 dark:border-amber-800/40">
+        <div className="p-2 bg-white/90 dark:bg-slate-900/70 rounded-lg border border-slate-200 dark:border-slate-700/60">
           <div className="text-[10px] uppercase font-bold text-gray-500 dark:text-gray-400">Advance Deposit</div>
-          <div className="text-xs font-black text-amber-800 dark:text-amber-300">₹{deposit}</div>
+          <div className="text-xs font-black text-slate-800 dark:text-slate-100">₹{deposit}</div>
         </div>
-        <div className="p-2 bg-white/80 dark:bg-slate-900/70 rounded-lg border border-amber-200/60 dark:border-amber-800/40">
+        <div className="p-2 bg-white/90 dark:bg-slate-900/70 rounded-lg border border-slate-200 dark:border-slate-700/60">
           <div className="text-[10px] uppercase font-bold text-gray-500 dark:text-gray-400">Rental Fee ({days}d)</div>
           <div className="text-xs font-black text-rose-600 dark:text-rose-400">₹{fee}</div>
         </div>
