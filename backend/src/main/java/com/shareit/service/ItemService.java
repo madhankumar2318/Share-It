@@ -234,7 +234,7 @@ public class ItemService {
 
         String rawPhone = item.getOwner().getPhone();
         String displayPhone = item.getOwner().isHidePhoneNumber()
-                ? "+91 **********"
+                ? PiiMasker.maskPhonePrefixOnly(rawPhone)
                 : (includeRawPhone ? rawPhone : PiiMasker.maskPhone(rawPhone));
 
         return ItemResponseDto.builder()
