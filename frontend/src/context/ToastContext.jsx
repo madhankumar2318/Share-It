@@ -34,7 +34,7 @@ export const ToastProvider = ({ children }) => {
       {/* Toast Notification Container */}
       <div 
         aria-live="polite"
-        className="fixed top-4 right-4 z-[9999] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-3 sm:px-0"
+        className="fixed top-20 inset-x-3 sm:inset-x-auto sm:right-6 z-[9999] flex flex-col gap-2.5 sm:max-w-sm sm:w-full pointer-events-none"
       >
         {toasts.map((t) => {
           let styleClasses = 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100';
