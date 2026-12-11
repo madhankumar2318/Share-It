@@ -481,28 +481,25 @@ const AddItem = () => {
                 <label className="block text-[11px] font-semibold text-gray-700 dark:text-gray-300 mb-1">
                   Town / Area / Locality *
                 </label>
-                {availablePostOffices.length > 0 ? (
-                  <select
-                    value={locationData.area}
-                    onChange={(e) => setLocationData((prev) => ({ ...prev, area: e.target.value }))}
-                    className="w-full px-3 py-2.5 bg-white dark:bg-slate-800 text-gray-900 dark:text-gray-100 rounded-xl border border-gray-300 dark:border-slate-700 text-xs focus:ring-2 focus:ring-emerald-500 outline-none font-medium"
-                  >
-                    <option value="">-- Choose Locality --</option>
-                    {availablePostOffices.map((po) => (
-                      <option key={po} value={po}>
-                        {po}
-                      </option>
-                    ))}
-                  </select>
-                ) : (
-                  <input
-                    type="text"
-                    value={locationData.area}
-                    onChange={(e) => setLocationData((prev) => ({ ...prev, area: e.target.value }))}
-                    placeholder="Enter town or locality"
-                    className="w-full px-3 py-2.5 bg-white dark:bg-slate-800 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 rounded-xl border border-gray-300 dark:border-slate-700 text-xs focus:ring-2 focus:ring-emerald-500 outline-none"
-                  />
-                )}
+                <select
+                  value={locationData.area}
+                  onChange={(e) => setLocationData((prev) => ({ ...prev, area: e.target.value }))}
+                  disabled={!locationData.district || availablePostOffices.length === 0}
+                  className="w-full px-3 py-2.5 bg-white dark:bg-slate-800 text-gray-900 dark:text-gray-100 rounded-xl border border-gray-300 dark:border-slate-700 text-xs focus:ring-2 focus:ring-emerald-500 outline-none font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  <option value="">
+                    {!locationData.district
+                      ? '-- Select District First --'
+                      : availablePostOffices.length === 0
+                      ? 'Loading localities...'
+                      : '-- Choose Locality --'}
+                  </option>
+                  {availablePostOffices.map((po) => (
+                    <option key={po} value={po}>
+                      {po}
+                    </option>
+                  ))}
+                </select>
               </div>
 
               <div>
