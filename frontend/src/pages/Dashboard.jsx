@@ -597,52 +597,78 @@ const Dashboard = () => {
       </div>
 
       {/* Tabs */}
-      <div className="flex border-b border-gray-200 dark:border-slate-800 gap-4 sm:gap-8 overflow-x-auto scrollbar-none pb-0.5">
-        <button
-          onClick={() => setActiveTab('lender')}
-          className={`flex items-center gap-2 pb-3.5 text-sm font-bold border-b-2 whitespace-nowrap flex-shrink-0 transition ${
-            activeTab === 'lender'
-              ? 'border-emerald-600 text-emerald-600 dark:text-emerald-400'
-              : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200'
-          }`}
-        >
-          <ArrowUpRight className="w-4 h-4" />
-          Lending
-          <span className="ml-1 bg-gray-100 dark:bg-slate-800 text-gray-700 dark:text-gray-300 px-2 py-0.5 rounded-full text-xs">
-            {myItems.length} items / {receivedRequests.length} requests
-          </span>
-        </button>
+      {(() => {
+        const isHistoryReq = (r) =>
+          r.status === 'RETURNED' || r.status === 'REJECTED' || r.status === 'CANCELLED' || Boolean(r.returnedAt);
+        const activeLenderCount = receivedRequests.filter((r) => !isHistoryReq(r)).length;
+        const activeBorrowerCount = myBorrowRequests.filter((r) => !isHistoryReq(r)).length;
+        const historyCount =
+          receivedRequests.filter(isHistoryReq).length + myBorrowRequests.filter(isHistoryReq).length;
 
-        <button
-          onClick={() => setActiveTab('borrower')}
-          className={`flex items-center gap-2 pb-3.5 text-sm font-bold border-b-2 whitespace-nowrap flex-shrink-0 transition ${
-            activeTab === 'borrower'
-              ? 'border-emerald-600 text-emerald-600 dark:text-emerald-400'
-              : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200'
-          }`}
-        >
-          <ArrowDownLeft className="w-4 h-4" />
-          Borrowing
-          <span className="ml-1 bg-gray-100 dark:bg-slate-800 text-gray-700 dark:text-gray-300 px-2 py-0.5 rounded-full text-xs">
-            {myBorrowRequests.length} requests
-          </span>
-        </button>
+        return (
+          <div className="flex border-b border-gray-200 dark:border-slate-800 gap-4 sm:gap-8 overflow-x-auto scrollbar-none pb-0.5">
+            <button
+              onClick={() => setActiveTab('lender')}
+              className={`flex items-center gap-2 pb-3.5 text-sm font-bold border-b-2 whitespace-nowrap flex-shrink-0 transition ${
+                activeTab === 'lender'
+                  ? 'border-emerald-600 text-emerald-600 dark:text-emerald-400'
+                  : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200'
+              }`}
+            >
+              <ArrowUpRight className="w-4 h-4" />
+              Lending
+              <span className="ml-1 bg-gray-100 dark:bg-slate-800 text-gray-700 dark:text-gray-300 px-2 py-0.5 rounded-full text-xs">
+                {myItems.length} items / {activeLenderCount} active
+              </span>
+            </button>
 
-        <button
-          onClick={() => setActiveTab('saved')}
-          className={`flex items-center gap-2 pb-3.5 text-sm font-bold border-b-2 whitespace-nowrap flex-shrink-0 transition ${
-            activeTab === 'saved'
-              ? 'border-red-500 text-red-500 dark:text-red-400'
-              : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200'
-          }`}
-        >
-          <Heart className={`w-4 h-4 ${activeTab === 'saved' ? 'fill-red-500 stroke-red-500' : ''}`} />
-          Saved Items
-          <span className="ml-1 bg-gray-100 dark:bg-slate-800 text-gray-700 dark:text-gray-300 px-2 py-0.5 rounded-full text-xs">
-            {savedItems.length}
-          </span>
-        </button>
-      </div>
+            <button
+              onClick={() => setActiveTab('borrower')}
+              className={`flex items-center gap-2 pb-3.5 text-sm font-bold border-b-2 whitespace-nowrap flex-shrink-0 transition ${
+                activeTab === 'borrower'
+                  ? 'border-emerald-600 text-emerald-600 dark:text-emerald-400'
+                  : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200'
+              }`}
+            >
+              <ArrowDownLeft className="w-4 h-4" />
+              Borrowing
+              <span className="ml-1 bg-gray-100 dark:bg-slate-800 text-gray-700 dark:text-gray-300 px-2 py-0.5 rounded-full text-xs">
+                {activeBorrowerCount} active
+              </span>
+            </button>
+
+            <button
+              onClick={() => setActiveTab('history')}
+              className={`flex items-center gap-2 pb-3.5 text-sm font-bold border-b-2 whitespace-nowrap flex-shrink-0 transition ${
+                activeTab === 'history'
+                  ? 'border-purple-600 text-purple-600 dark:text-purple-400'
+                  : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200'
+              }`}
+            >
+              <Clock className="w-4 h-4" />
+              History
+              <span className="ml-1 bg-gray-100 dark:bg-slate-800 text-gray-700 dark:text-gray-300 px-2 py-0.5 rounded-full text-xs">
+                {historyCount}
+              </span>
+            </button>
+
+            <button
+              onClick={() => setActiveTab('saved')}
+              className={`flex items-center gap-2 pb-3.5 text-sm font-bold border-b-2 whitespace-nowrap flex-shrink-0 transition ${
+                activeTab === 'saved'
+                  ? 'border-red-500 text-red-500 dark:text-red-400'
+                  : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200'
+              }`}
+            >
+              <Heart className={`w-4 h-4 ${activeTab === 'saved' ? 'fill-red-500 stroke-red-500' : ''}`} />
+              Saved Items
+              <span className="ml-1 bg-gray-100 dark:bg-slate-800 text-gray-700 dark:text-gray-300 px-2 py-0.5 rounded-full text-xs">
+                {savedItems.length}
+              </span>
+            </button>
+          </div>
+        );
+      })()}
 
       {/* Lender View */}
       {activeTab === 'lender' && (
@@ -654,13 +680,13 @@ const Dashboard = () => {
               Incoming Requests For Your Items
             </h2>
 
-            {receivedRequests.length === 0 ? (
+            {receivedRequests.filter((r) => r.status !== 'RETURNED' && r.status !== 'REJECTED' && r.status !== 'CANCELLED' && !r.returnedAt).length === 0 ? (
               <div className="p-8 bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 text-center text-gray-500 dark:text-gray-400 text-sm">
                 No incoming borrow requests yet.
               </div>
             ) : (
               <div className="grid grid-cols-1 gap-4">
-                {receivedRequests.map((req) => (
+                {receivedRequests.filter((r) => r.status !== 'RETURNED' && r.status !== 'REJECTED' && r.status !== 'CANCELLED' && !r.returnedAt).map((req) => (
                   <div
                     key={req.id}
                     className="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4"
@@ -1049,8 +1075,8 @@ const Dashboard = () => {
 
                     {/* Lender Action Buttons */}
                     <div className="flex flex-wrap items-center gap-2 w-full md:w-auto justify-start md:justify-end">
-                      {/* Condition Snapshots Button for active or completed bookings */}
-                      {(req.status === 'ACCEPTED' || req.status === 'BORROWED' || req.status === 'RETURNED' || req.handoverAt || req.pickupPhotoUrl || req.returnPhotoUrl) && (
+                      {/* Condition Snapshots Button: active bookings, or returned bookings that have uploaded photos */}
+                      {(((req.status !== 'RETURNED' && !req.returnedAt) && (req.status === 'ACCEPTED' || req.status === 'BORROWED' || req.handoverAt)) || req.pickupPhotoUrl || req.returnPhotoUrl) && (
                         <button
                           onClick={() => setSelectedProofRequest(req)}
                           className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition border ${
@@ -1250,7 +1276,7 @@ const Dashboard = () => {
             Your Borrow Requests
           </h2>
 
-          {myBorrowRequests.length === 0 ? (
+          {myBorrowRequests.filter((r) => r.status !== 'RETURNED' && r.status !== 'REJECTED' && r.status !== 'CANCELLED' && !r.returnedAt).length === 0 ? (
             <div className="p-8 bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 text-center text-gray-500 dark:text-gray-400 text-sm space-y-3">
               <p>You haven't requested to borrow any items yet.</p>
               <Link
@@ -1262,7 +1288,7 @@ const Dashboard = () => {
             </div>
           ) : (
             <div className="grid grid-cols-1 gap-4">
-              {myBorrowRequests.map((req) => (
+              {myBorrowRequests.filter((r) => r.status !== 'RETURNED' && r.status !== 'REJECTED' && r.status !== 'CANCELLED' && !r.returnedAt).map((req) => (
                 <div
                   key={req.id}
                   className="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4"
@@ -1570,8 +1596,8 @@ const Dashboard = () => {
 
                   {/* Borrower Action Button */}
                   <div className="flex flex-wrap items-center gap-2 w-full md:w-auto justify-start md:justify-end">
-                    {/* Condition Snapshots Button for active or completed bookings */}
-                    {(req.status === 'ACCEPTED' || req.status === 'BORROWED' || req.status === 'RETURNED' || req.handoverAt || req.pickupPhotoUrl || req.returnPhotoUrl) && (
+                    {/* Condition Snapshots Button: active bookings, or returned bookings that have uploaded photos */}
+                    {(((req.status !== 'RETURNED' && !req.returnedAt) && (req.status === 'ACCEPTED' || req.status === 'BORROWED' || req.handoverAt)) || req.pickupPhotoUrl || req.returnPhotoUrl) && (
                       <button
                         onClick={() => setSelectedProofRequest(req)}
                         className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition border ${
@@ -1646,6 +1672,127 @@ const Dashboard = () => {
           )}
         </div>
       )}
+
+      {/* History View (Completed & Rejected Bookings) */}
+      {activeTab === 'history' && (() => {
+        const isHistoryReq = (r) =>
+          r.status === 'RETURNED' || r.status === 'REJECTED' || r.status === 'CANCELLED' || Boolean(r.returnedAt);
+        const historyItems = [
+          ...receivedRequests.filter(isHistoryReq).map((r) => ({ ...r, _role: 'LENDING' })),
+          ...myBorrowRequests.filter(isHistoryReq).map((r) => ({ ...r, _role: 'BORROWING' })),
+        ].sort((a, b) => new Date(b.returnedAt || b.createdAt || 0) - new Date(a.returnedAt || a.createdAt || 0));
+
+        return (
+          <div className="space-y-4">
+            <h2 className="text-lg sm:text-xl font-extrabold text-gray-900 dark:text-white flex items-center gap-2">
+              <Clock className="w-5 h-5 text-purple-600 dark:text-purple-400" />
+              Completed &amp; Past Bookings
+            </h2>
+
+            {historyItems.length === 0 ? (
+              <div className="bg-white dark:bg-slate-900 p-8 rounded-2xl border border-gray-200 dark:border-slate-800 text-center">
+                <p className="text-gray-500 dark:text-gray-400 text-sm">
+                  No completed or past bookings yet. Returned and rejected requests will appear here.
+                </p>
+              </div>
+            ) : (
+              <div className="space-y-4">
+                {historyItems.map((req) => (
+                  <div
+                    key={`${req._role}-${req.id}`}
+                    className="bg-white dark:bg-slate-900 p-4 sm:p-6 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-xs space-y-4"
+                  >
+                    <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                      <div className="space-y-2.5 flex-1">
+                        <div className="flex items-center gap-2.5 flex-wrap">
+                          <span className="font-bold text-gray-900 dark:text-white text-base sm:text-lg">
+                            {req.itemTitle}
+                          </span>
+                          <span
+                            className={`px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider ${
+                              req._role === 'LENDING'
+                                ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60'
+                                : 'bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/60'
+                            }`}
+                          >
+                            {req._role === 'LENDING' ? 'Lent' : 'Borrowed'}
+                          </span>
+                          {getStatusBadge(req.status)}
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-gray-500 dark:text-gray-400">
+                          <span className="flex items-center gap-1">
+                            <User className="w-3.5 h-3.5" />
+                            {req._role === 'LENDING' ? `Borrower: ${req.borrowerName}` : `Owner: ${req.ownerName}`}
+                          </span>
+                          <span className="flex items-center gap-1">
+                            <Calendar className="w-3.5 h-3.5" /> Dates: {req.startDate} to {req.endDate}
+                          </span>
+                        </div>
+
+                        {renderDepositLedger(req)}
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-2 shrink-0">
+                        {(req.pickupPhotoUrl || req.returnPhotoUrl) && (
+                          <button
+                            type="button"
+                            onClick={() => setSelectedProofRequest(req)}
+                            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition border bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-100"
+                          >
+                            <Camera className="w-3.5 h-3.5 text-emerald-500" />
+                            Condition Snapshots
+                          </button>
+                        )}
+                        {req.status === 'RETURNED' && (
+                          <button
+                            type="button"
+                            onClick={() => setSelectedSlipRequest(req)}
+                            className="inline-flex items-center gap-1.5 px-3 py-2 bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 rounded-xl text-xs font-semibold border border-emerald-200 dark:border-emerald-800/60 transition"
+                          >
+                            <FileText className="w-3.5 h-3.5" />
+                            Return Receipt &amp; Slip
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => setActiveChatRequest(req)}
+                          className="inline-flex items-center gap-1.5 px-3 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 transition"
+                        >
+                          <MessageSquare className="w-3.5 h-3.5 text-emerald-500" />
+                          Chat
+                        </button>
+                        {req._role === 'BORROWING' && req.status === 'RETURNED' && (
+                          <>
+                            <button
+                              type="button"
+                              onClick={() => setSelectedReborrowRequest(req)}
+                              className="inline-flex items-center gap-1.5 px-3 py-2 bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 rounded-xl text-xs font-semibold border border-emerald-200 dark:border-emerald-800/60 transition"
+                            >
+                              <RefreshCw className="w-3.5 h-3.5" />
+                              Borrow Again
+                            </button>
+                            {!req.hasReviewed && (
+                              <button
+                                type="button"
+                                onClick={() => setSelectedReviewRequest(req)}
+                                className="inline-flex items-center gap-1.5 px-3 py-2 bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-100 dark:hover:bg-amber-900/60 text-amber-700 dark:text-amber-300 rounded-xl text-xs font-semibold border border-amber-200 dark:border-amber-800/60 transition"
+                              >
+                                <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+                                Leave Review
+                              </button>
+                            )}
+                          </>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        );
+      })()}
 
       {/* Saved Items View */}
       {activeTab === 'saved' && (
@@ -1749,6 +1896,127 @@ const Dashboard = () => {
           )}
         </div>
       )}
+
+      {/* History View (Completed & Rejected Bookings) */}
+      {activeTab === 'history' && (() => {
+        const isHistoryReq = (r) =>
+          r.status === 'RETURNED' || r.status === 'REJECTED' || r.status === 'CANCELLED' || Boolean(r.returnedAt);
+        const historyItems = [
+          ...receivedRequests.filter(isHistoryReq).map((r) => ({ ...r, _role: 'LENDING' })),
+          ...myBorrowRequests.filter(isHistoryReq).map((r) => ({ ...r, _role: 'BORROWING' })),
+        ].sort((a, b) => new Date(b.returnedAt || b.createdAt || 0) - new Date(a.returnedAt || a.createdAt || 0));
+
+        return (
+          <div className="space-y-4">
+            <h2 className="text-lg sm:text-xl font-extrabold text-gray-900 dark:text-white flex items-center gap-2">
+              <Clock className="w-5 h-5 text-purple-600 dark:text-purple-400" />
+              Completed &amp; Past Bookings
+            </h2>
+
+            {historyItems.length === 0 ? (
+              <div className="bg-white dark:bg-slate-900 p-8 rounded-2xl border border-gray-200 dark:border-slate-800 text-center">
+                <p className="text-gray-500 dark:text-gray-400 text-sm">
+                  No completed or past bookings yet. Returned and rejected requests will appear here.
+                </p>
+              </div>
+            ) : (
+              <div className="space-y-4">
+                {historyItems.map((req) => (
+                  <div
+                    key={`${req._role}-${req.id}`}
+                    className="bg-white dark:bg-slate-900 p-4 sm:p-6 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-xs space-y-4"
+                  >
+                    <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                      <div className="space-y-2.5 flex-1">
+                        <div className="flex items-center gap-2.5 flex-wrap">
+                          <span className="font-bold text-gray-900 dark:text-white text-base sm:text-lg">
+                            {req.itemTitle}
+                          </span>
+                          <span
+                            className={`px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider ${
+                              req._role === 'LENDING'
+                                ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60'
+                                : 'bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/60'
+                            }`}
+                          >
+                            {req._role === 'LENDING' ? 'Lent' : 'Borrowed'}
+                          </span>
+                          {getStatusBadge(req.status)}
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-gray-500 dark:text-gray-400">
+                          <span className="flex items-center gap-1">
+                            <User className="w-3.5 h-3.5" />
+                            {req._role === 'LENDING' ? `Borrower: ${req.borrowerName}` : `Owner: ${req.ownerName}`}
+                          </span>
+                          <span className="flex items-center gap-1">
+                            <Calendar className="w-3.5 h-3.5" /> Dates: {req.startDate} to {req.endDate}
+                          </span>
+                        </div>
+
+                        {renderDepositLedger(req)}
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-2 shrink-0">
+                        {(req.pickupPhotoUrl || req.returnPhotoUrl) && (
+                          <button
+                            type="button"
+                            onClick={() => setSelectedProofRequest(req)}
+                            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition border bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-100"
+                          >
+                            <Camera className="w-3.5 h-3.5 text-emerald-500" />
+                            Condition Snapshots
+                          </button>
+                        )}
+                        {req.status === 'RETURNED' && (
+                          <button
+                            type="button"
+                            onClick={() => setSelectedSlipRequest(req)}
+                            className="inline-flex items-center gap-1.5 px-3 py-2 bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 rounded-xl text-xs font-semibold border border-emerald-200 dark:border-emerald-800/60 transition"
+                          >
+                            <FileText className="w-3.5 h-3.5" />
+                            Return Receipt &amp; Slip
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => setActiveChatRequest(req)}
+                          className="inline-flex items-center gap-1.5 px-3 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 transition"
+                        >
+                          <MessageSquare className="w-3.5 h-3.5 text-emerald-500" />
+                          Chat
+                        </button>
+                        {req._role === 'BORROWING' && req.status === 'RETURNED' && (
+                          <>
+                            <button
+                              type="button"
+                              onClick={() => setSelectedReborrowRequest(req)}
+                              className="inline-flex items-center gap-1.5 px-3 py-2 bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 rounded-xl text-xs font-semibold border border-emerald-200 dark:border-emerald-800/60 transition"
+                            >
+                              <RefreshCw className="w-3.5 h-3.5" />
+                              Borrow Again
+                            </button>
+                            {!req.hasReviewed && (
+                              <button
+                                type="button"
+                                onClick={() => setSelectedReviewRequest(req)}
+                                className="inline-flex items-center gap-1.5 px-3 py-2 bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-100 dark:hover:bg-amber-900/60 text-amber-700 dark:text-amber-300 rounded-xl text-xs font-semibold border border-amber-200 dark:border-amber-800/60 transition"
+                              >
+                                <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+                                Leave Review
+                              </button>
+                            )}
+                          </>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        );
+      })()}
     </div>
 
       {/* 1-Click Quick Re-Borrow Modal */}
