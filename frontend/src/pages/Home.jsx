@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import api from '../services/api';
 import { useLocationFilter } from '../context/LocationContext';
 import { 
@@ -45,6 +45,7 @@ const RADIUS_OPTIONS = [
 ];
 
 const Home = () => {
+  const navigate = useNavigate();
   const { 
     selectedLocation, 
     userCoords, 
