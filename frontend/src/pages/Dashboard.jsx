@@ -972,7 +972,7 @@ const Dashboard = () => {
                                 </button>
                                 <button
                                   type="button"
-                                  disabled={isReturnLocked}
+                                  disabled={isReturnLocked || (req.pickupPhotoUrl && !req.returnPhotoUrl)}
                                   onClick={() => setScannerModalData({ isOpen: true, request: req, type: 'return' })}
                                   className="px-3 py-1.5 bg-blue-100 hover:bg-blue-200 dark:bg-blue-950 dark:hover:bg-blue-900 text-blue-800 dark:text-blue-200 rounded-xl text-xs font-bold transition flex items-center gap-1.5 border border-blue-300 dark:border-blue-700 shadow-2xs whitespace-nowrap disabled:opacity-50"
                                   title="Scan borrower return QR code with camera"
