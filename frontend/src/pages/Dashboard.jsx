@@ -1730,7 +1730,7 @@ const Dashboard = () => {
                           </span>
                         </div>
 
-                        {renderDepositLedger(req)}
+                        <FinancialSummaryCard req={req} isLender={req._role === 'LENDING'} />
                       </div>
 
                       <div className="flex flex-wrap items-center gap-2 shrink-0">
@@ -1954,7 +1954,7 @@ const Dashboard = () => {
                           </span>
                         </div>
 
-                        {renderDepositLedger(req)}
+                        <FinancialSummaryCard req={req} isLender={req._role === 'LENDING'} />
                       </div>
 
                       <div className="flex flex-wrap items-center gap-2 shrink-0">
