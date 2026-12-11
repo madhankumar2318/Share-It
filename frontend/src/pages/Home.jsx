@@ -728,11 +728,16 @@ const Home = () => {
                       </p>
                     </div>
 
-                    <div className="mt-4 pt-3 border-t border-gray-100 dark:border-slate-800 flex items-center text-xs text-gray-500 dark:text-gray-400">
-                      <div className="flex items-center gap-1 truncate w-full">
+                    <div className="mt-4 pt-3 border-t border-gray-100 dark:border-slate-800 flex items-center justify-between gap-2 text-xs text-gray-500 dark:text-gray-400">
+                      <div className="flex items-center gap-1 truncate min-w-0">
                         <MapPin className="w-3.5 h-3.5 text-gray-400 flex-shrink-0" />
-                        <span className="truncate">{item.location || 'Local Community'}</span>
+                        <span className="truncate">
+                          {item.location ? item.location.split(',')[0].trim() : 'Local Community'}
+                        </span>
                       </div>
+                      <span className="font-bold text-emerald-600 dark:text-emerald-400 shrink-0">
+                        {item.dailyRate > 0 ? `₹${item.dailyRate}/day` : 'Free'}
+                      </span>
                     </div>
                   </div>
                 </div>
