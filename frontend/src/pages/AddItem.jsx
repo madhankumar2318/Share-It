@@ -155,6 +155,37 @@ const AddItem = () => {
     setAvailablePostOffices([]);
   };
 
+  // Auto-populate Town / Area / Locality dropdown when District changes (without PIN code)
+  useEffect(() => {
+    const dist = locationData.district?.trim();
+    if (!dist || locationData.pincode?.length === 6) return;
+    let cancelled = false;
+    fetch(`https://api.postalpincode.in/postoffice/${encodeURIComponent(dist)}`)
+      .then((res) => res.json())
+      .then((data) => {
+        if (cancelled) return;
+        if (Array.isArray(data) && data[0]?.Status === 'Success' && Array.isArray(data[0].PostOffice)) {
+          const names = [
+            ...new Set(
+              data[0].PostOffice
+                .filter((po) => !locationData.state || po.State?.toLowerCase() === locationData.state.toLowerCase())
+                .map((po) => po.Name)
+                .filter(Boolean)
+            ),
+          ].sort();
+          setAvailablePostOffices(names);
+        } else {
+          setAvailablePostOffices([]);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setAvailablePostOffices([]);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [locationData.district, locationData.state, locationData.pincode]);
+
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
