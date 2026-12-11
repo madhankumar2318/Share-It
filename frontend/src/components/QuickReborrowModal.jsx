@@ -18,6 +18,7 @@ const QuickReborrowModal = ({ isOpen, onClose, request, onSuccess }) => {
   const [bookedRanges, setBookedRanges] = useState([]);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState(null);
+  const todayStr = new Date().toISOString().split('T')[0];
 
   useEffect(() => {
     if (request) {
