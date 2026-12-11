@@ -945,6 +945,11 @@ const Dashboard = () => {
                                   <p className="text-[11px] text-gray-600 dark:text-gray-400">
                                     When {req.borrowerName} returns item, ask for their 6-digit Return PIN:
                                   </p>
+                                  {req.pickupPhotoUrl && !req.returnPhotoUrl && (
+                                    <p className="text-[11px] font-semibold text-amber-600 dark:text-amber-400 mt-1">
+                                      ⏳ Waiting for {req.borrowerName} to upload Return Snapshot before confirming return.
+                                    </p>
+                                  )}
                                 </div>
                               </div>
                               <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
@@ -960,7 +965,7 @@ const Dashboard = () => {
                                 <button
                                   type="button"
                                   onClick={() => handleVerifyReturn(req.id)}
-                                  disabled={isReturnLocked || verifyingReturnId === req.id || !((returnPinInputs[req.id] || '').length === 6 || (returnPinInputs[req.id] || '').length === 4)}
+                                  disabled={isReturnLocked || verifyingReturnId === req.id || (req.pickupPhotoUrl && !req.returnPhotoUrl) || !((returnPinInputs[req.id] || '').length === 6 || (returnPinInputs[req.id] || '').length === 4)}
                                   className="flex-1 sm:flex-none px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white rounded-xl text-xs font-semibold shadow-xs transition whitespace-nowrap text-center"
                                 >
                                   {verifyingReturnId === req.id ? 'Verifying...' : 'Verify'}
