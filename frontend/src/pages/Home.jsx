@@ -728,18 +728,11 @@ const Home = () => {
                       </p>
                     </div>
 
-                    <div className="mt-4 pt-3 border-t border-gray-100 dark:border-slate-800 flex items-center justify-between text-xs text-gray-500 dark:text-gray-400">
-                      <div className="flex items-center gap-1 truncate max-w-[150px]">
+                    <div className="mt-4 pt-3 border-t border-gray-100 dark:border-slate-800 flex items-center text-xs text-gray-500 dark:text-gray-400">
+                      <div className="flex items-center gap-1 truncate w-full">
                         <MapPin className="w-3.5 h-3.5 text-gray-400 flex-shrink-0" />
                         <span className="truncate">{item.location || 'Local Community'}</span>
                       </div>
-                      <Link
-                        to={`/items/${item.id}`}
-                        className="inline-flex items-center gap-1 font-semibold text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 flex-shrink-0"
-                      >
-                        <Eye className="w-3.5 h-3.5" />
-                        View
-                      </Link>
                     </div>
                   </div>
                 </div>
