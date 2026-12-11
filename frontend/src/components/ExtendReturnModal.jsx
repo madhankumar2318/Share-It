@@ -1,3 +1,4 @@
+import { formatDateDMY } from '../utils/dateUtils';
 import React, { useState } from 'react';
 import api from '../services/api';
 import { AlertCircle, X, RefreshCw, Coins } from 'lucide-react';
@@ -98,7 +99,7 @@ const ExtendReturnModal = ({ isOpen, onClose, request, onSuccess }) => {
           </div>
           <div className="flex justify-between text-gray-600 dark:text-gray-400">
             <span>Current Return Date:</span>
-            <span className="font-bold text-emerald-600 dark:text-emerald-400">{currentEndDate}</span>
+            <span className="font-bold text-emerald-600 dark:text-emerald-400">{formatDateDMY(currentEndDate)}</span>
           </div>
         </div>
 

@@ -86,7 +86,7 @@ const InstallPwaBanner = () => {
                 choose <strong>"Add to Home Screen"</strong>.
               </span>
             ) : (
-              'Fast full-screen mobile access & instant neighborhood pickup alerts directly on your phone.'
+              'Open faster from your home screen with 1-tap access.'
             )}
           </p>
 
@@ -95,10 +95,10 @@ const InstallPwaBanner = () => {
               <button
                 type="button"
                 onClick={handleInstallClick}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white rounded-xl text-xs font-bold shadow-xs transition"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white rounded-xl text-xs font-bold shadow-xs transition whitespace-nowrap"
               >
-                <Download className="w-3.5 h-3.5" />
-                Add to Home Screen
+                <Download className="w-3.5 h-3.5 shrink-0" />
+                Install App
               </button>
 
               <button

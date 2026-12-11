@@ -3,6 +3,7 @@ import { useParams, useNavigate, Link } from 'react-router-dom';
 import api from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import { useLocationFilter } from '../context/LocationContext';
+import { formatDateDMY } from '../utils/dateUtils';
 import { MapPin, Calendar, ArrowLeft, CheckCircle2, AlertCircle, Star, Lock, ShieldCheck, ShieldAlert, Info, Coins } from 'lucide-react';
 import SmartCalendar from '../components/SmartCalendar';
 import TrustBadge from '../components/TrustBadge';
@@ -545,7 +546,7 @@ const ItemDetail = () => {
                   </p>
                 )}
                 <p className="text-[10px] text-gray-400 dark:text-gray-500">
-                  {new Date(rev.createdAt).toLocaleDateString()}
+                  {formatDateDMY(rev.createdAt)}
                 </p>
               </div>
             ))}

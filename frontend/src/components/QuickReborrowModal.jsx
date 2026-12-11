@@ -1,3 +1,4 @@
+import { formatDateDMY } from '../utils/dateUtils';
 import React, { useState, useEffect } from 'react';
 import api from '../services/api';
 import {
@@ -225,7 +226,7 @@ const QuickReborrowModal = ({ isOpen, onClose, request, onSuccess }) => {
                     key={i}
                     className="px-2 py-0.5 bg-amber-100 dark:bg-amber-900/60 rounded-md font-mono text-[10px]"
                   >
-                    {r.startDate} to {r.endDate}
+                    {formatDateDMY(r.startDate)} to {formatDateDMY(r.endDate)}
                   </span>
                 ))}
               </div>
