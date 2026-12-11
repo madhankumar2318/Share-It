@@ -732,7 +732,10 @@ const Home = () => {
                       <div className="flex items-center gap-1 truncate min-w-0">
                         <MapPin className="w-3.5 h-3.5 text-gray-400 flex-shrink-0" />
                         <span className="truncate">
-                          {item.location ? item.location.split(',')[0].trim() : 'Local Community'}
+                          {(() => {
+                            const parts = (item.location || '').split(',').map((s) => s.trim()).filter(Boolean);
+                            return parts.length > 1 && /^\d+[/\-\w]*$/.test(parts[0]) ? parts[1] : (parts[0] || 'Local Community');
+                          })()}
                         </span>
                       </div>
                       <span className="font-bold text-emerald-600 dark:text-emerald-400 shrink-0">
