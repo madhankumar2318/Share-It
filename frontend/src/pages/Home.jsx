@@ -676,7 +676,8 @@ const Home = () => {
               return (
                 <div
                   key={item.id}
-                  className="group bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 overflow-hidden hover:shadow-lg dark:hover:shadow-slate-900/40 transition-all duration-200 flex flex-col"
+                  onClick={() => navigate(`/items/${item.id}`)}
+                  className="group bg-white dark:bg-slate-900 rounded-2xl border border-gray-200 dark:border-slate-800 overflow-hidden hover:shadow-lg dark:hover:shadow-slate-900/40 transition-all duration-200 flex flex-col cursor-pointer"
                 >
                   <div className="relative h-48 bg-slate-100 dark:bg-slate-800 overflow-hidden">
                     <img
@@ -698,7 +699,7 @@ const Home = () => {
                     )}
 
                     {/* Favorite / Bookmark Heart Button */}
-                    <div className="absolute bottom-2.5 right-2.5 z-10">
+                    <div className="absolute bottom-2.5 right-2.5 z-10" onClick={(e) => e.stopPropagation()}>
                       <FavoriteButton
                         itemId={item.id}
                         isFavorited={favoriteIds.has(item.id)}
