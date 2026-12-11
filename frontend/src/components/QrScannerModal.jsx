@@ -168,9 +168,18 @@ const QrScannerModal = ({
             {/* Scanning Overlay Animation */}
             {!isSuccess && !scanError && (
               <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-                <div className="w-48 h-48 border-2 border-emerald-400/90 rounded-2xl relative shadow-[0_0_15px_rgba(16,185,129,0.3)]">
+                <div className="w-48 h-48 border-2 border-emerald-400/90 rounded-2xl relative overflow-hidden shadow-[0_0_15px_rgba(16,185,129,0.3)]">
+                  <style>{`
+                    @keyframes qr-laser-scan {
+                      0% { top: 8px; }
+                      100% { top: calc(100% - 10px); }
+                    }
+                  `}</style>
                   {/* Laser Sweeper */}
-                  <div className="absolute left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-emerald-400 to-transparent animate-pulse top-1/2 -translate-y-1/2" />
+                  <div
+                    className="absolute left-1 right-1 h-0.5 bg-gradient-to-r from-transparent via-emerald-400 to-transparent shadow-[0_0_8px_rgba(52,211,153,0.9)]"
+                    style={{ animation: 'qr-laser-scan 1.8s ease-in-out infinite alternate' }}
+                  />
                   {/* Corner Accents */}
                   <div className="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-emerald-400 rounded-tl-md" />
                   <div className="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-emerald-400 rounded-tr-md" />
