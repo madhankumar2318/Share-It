@@ -169,10 +169,10 @@ const AddItem = () => {
             ...new Set(
               data[0].PostOffice
                 .filter((po) => !locationData.state || po.State?.toLowerCase() === locationData.state.toLowerCase())
-                .map((po) => po.Name)
+                .map((po) => (po.Block && po.Block !== 'NA' ? po.Block : po.Name))
                 .filter(Boolean)
             ),
-          ].sort();
+          ].sort((a, b) => a.localeCompare(b));
           setAvailablePostOffices(names);
         } else {
           setAvailablePostOffices([]);
@@ -466,7 +466,7 @@ const AddItem = () => {
                   {locationData.district && !availableDistricts.includes(locationData.district) && (
                     <option value={locationData.district}>{locationData.district}</option>
                   )}
-                  {availableDistricts.map((dist) => (
+                  {[...availableDistricts].sort((a, b) => a.localeCompare(b)).map((dist) => (
                     <option key={dist} value={dist}>
                       {dist}
                     </option>
